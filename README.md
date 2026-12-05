@@ -29,7 +29,41 @@ Built with [Astro](https://astro.build) as a static site with plain CSS. See `CL
 | Link check | Any internal link, image, font or `#anchor` is broken (`linkinator.config.json`). Links to other websites are not checked |
 | Lighthouse | Any page scores below the thresholds in `lighthouserc.json` (median of three runs). Full reports are attached to the run as `lighthouse-reports` |
 
-The workflow only reads the repository: it uses no secrets and deploys nothing. Third-party actions are pinned to a full commit SHA.
+The CI workflow only reads the repository: it uses no secrets and deploys nothing. Third-party actions are pinned to a full commit SHA.
+
+## Publishing the site
+
+`.github/workflows/deploy.yml` builds the site and uploads `dist/` to the VentraIP host (`public_html`) over FTPS, using [SamKirkland/FTP-Deploy-Action](https://github.com/SamKirkland/FTP-Deploy-Action).
+
+### When it runs
+
+| Trigger | What happens |
+|---|---|
+| A pull request is merged into `main` | Build, wait for approval, then upload for real |
+| Actions tab → **Deploy** → **Run workflow** | Build, wait for approval, then a **dry run** by default: it connects and lists what it would upload, but changes nothing. Untick "Dry run" to upload for real |
+
+The upload job only runs for `main`, uses the GitHub Environment `production`, and waits for a required reviewer to approve it. Two deploys never run at the same time.
+
+### What it will and won't touch
+
+- It uploads new and changed files only. After each upload it saves a list of what it uploaded in `public_html/.ftp-deploy-sync-state.json`, and the next run compares against that list.
+- It never empties `public_html` (`dangerous-clean-slate` is off), so cPanel files, email settings, `.htaccess` and anything else already there are left alone.
+- The only files it ever removes are ones it uploaded on an earlier run that are no longer part of the site (for example a page that was deleted, or an old `_astro/` file with a changed name). If a whole folder it created drops out of the site, it removes that folder and everything in it, so don't put files by hand inside folders the site owns (`_astro/`, `brand/`).
+- If `.ftp-deploy-sync-state.json` is deleted, the next run uploads everything again (slower, but safe).
+- The site has no `.htaccess` of its own, so the host's one is never replaced.
+
+### One-off setup (repo owner)
+
+1. **Find the FTP details.** Log in to VIPcontrol → My Services → Websites & Hosting → Web Hosting → **Manage** → "cPanel and FTP Details". You need the FTP hostname, username and password (click the eye icon; "Reset Password" if it doesn't work). Prefer the **FTP Hostname** (the server's own name) over `ftp.iybrid.com.au`, because the secure connection checks that the server's certificate matches the name used.
+   - Better: in cPanel → **FTP Accounts**, create an account just for deploys with its directory set to `public_html`. Then a leaked password can only reach the website folder. If you do this, also set the variable in step 3.
+2. **Create the environment.** GitHub repo → Settings → Environments → **New environment** → name it `production`. Then:
+   - Tick **Required reviewers** and add yourself.
+   - Under **Deployment branches and tags**, choose **Selected branches and tags** and add `main`.
+   - Under **Environment secrets**, add `FTP_SERVER` (hostname only, no `ftp://`), `FTP_USERNAME` and `FTP_PASSWORD`.
+3. **Only if the FTP account opens straight into `public_html`** (a deploy-only account from step 1): under the same environment's **Environment variables**, add `FTP_SERVER_DIR` with the value `./`. Otherwise leave it out and the workflow uses `public_html/`.
+4. **Do a dry run first.** Actions → Deploy → Run workflow (leave "Dry run" ticked) → approve. Check the log lists the site's files under `public_html` and shows nothing being deleted. Then run it again with "Dry run" unticked, or merge a PR.
+
+Never put the FTP details in the code, a commit, an issue or a PR: this repository is public.
 
 ## Structure
 
