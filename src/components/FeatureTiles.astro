@@ -1,0 +1,34 @@
+---
+/**
+ * Square panel of glass feature tiles with blurred colour orbs (v3 .split-visual).
+ * Used beside text in split layouts on the services and cyber security pages.
+ */
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface Props {
+  tiles: { icon: IconName; title: string; text: string }[];
+  /** Light tiles on a cream panel, for use on light sections. */
+  light?: boolean;
+}
+
+const { tiles, light = false } = Astro.props;
+---
+
+<div class:list={['split-visual', { 'is-cream': light }]}>
+  <div class="sv-orb sv-orb-cyan" aria-hidden="true"></div>
+  {!light && <div class="sv-orb sv-orb-navy" aria-hidden="true" />}
+  <ul class="feature-grid" role="list">
+    {
+      tiles.map((t) => (
+        <li class:list={['feature-tile', { 'is-light': light }]}>
+          <div class="feature-tile-icon">
+            <Icon name={t.icon} />
+          </div>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>

@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import MailtoFormScript from '../components/MailtoFormScript.astro';
+import { site } from '../data/site';
+
+const faqs = [
+  {
+    q: 'How does the placement process work?',
+    a: "Every engagement starts with a conversation. We take a detailed brief, then draw on our network and industry experience to find candidates who match your technical needs and team culture. We won't flood your inbox; we'd rather present the right person than a long shortlist.",
+  },
+  {
+    q: 'Do you offer both contract and permanent placements?',
+    a: 'Yes. We specialise in labour hire and contract placements, and also support permanent recruitment across all of our specialisms.',
+  },
+  {
+    q: 'Do you work with security-cleared candidates?',
+    a: 'Yes. We have experience placing professionals who hold or are eligible for Australian Government security clearances at multiple levels.',
+  },
+  {
+    q: "I'm a candidate. How do I register my interest?",
+    a: 'Use the support form and select "I\'m a candidate looking for work". We\'ll be in touch to have a conversation about your goals.',
+  },
+  {
+    q: 'What sectors do you work across?',
+    a: 'We support placements across Australian Government, the broader public sector and private enterprise, including regulated and security-sensitive environments.',
+  },
+];
+
+const requestTypes = [
+  'Question about a current placement',
+  'Invoicing or billing enquiry',
+  'Candidate welfare check-in',
+  'New engagement enquiry',
+  "I'm a candidate looking for work",
+  'General question',
+];
+---
+
+<BaseLayout
+  title="Support | Iybrid"
+  description="Support for Iybrid clients and candidates: how to reach us, business hours, answers to common questions and a support request form."
+  showCta={false}
+>
+  <PageHero
+    badge="Support"
+    crumbs={[{ label: 'Support' }]}
+    compact
+    intro="Have a question about a placement, a current engagement, or need to get in touch with our team? Use the options below to reach us."
+  >
+    <Fragment slot="title">We're here<br />when you <span class="gradient-accent">need</span> us.</Fragment>
+  </PageHero>
+
+  <section class="section section-light support-section">
+    <div class="container">
+      <h2 class="visually-hidden">Ways to reach us</h2>
+      <ul class="cap-grid support-channels reveal-stagger" role="list">
+        <li class="cap-card is-dark">
+          <div class="cap-icon"><Icon name="mail" size={22} /></div>
+          <h3>Email support</h3>
+          <p>Email us about anything to do with a placement or engagement and we'll respond within one business day.</p>
+          <a href={`mailto:${site.email}`} class="btn btn-cyan"><Icon name="mail" size={16} /> {site.email}</a>
+        </li>
+        <li class="cap-card">
+          <div class="cap-icon"><Icon name="clock" size={22} /></div>
+          <h3>Business hours</h3>
+          <p>Monday to Friday<br />8:30am to 5:30pm Canberra time<br />Closed on public holidays</p>
+          <span class="cap-card-link">Standard response: 1 business day</span>
+        </li>
+        <li class="cap-card">
+          <div class="cap-icon"><Icon name="users" size={22} /></div>
+          <h3>New enquiries</h3>
+          <p>Looking for ICT talent, or for your next role? Our contact page is the quickest way to start a conversation.</p>
+          <a href="/contact.html" class="btn btn-outline">Go to contact <Icon name="arrow-right" size={16} /></a>
+        </li>
+      </ul>
+
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title faq-title">Frequently<br /><span class="serif-accent">asked</span>.</h2>
+          <p class="faq-intro">Quick answers to common questions about working with Iybrid.</p>
+          <div class="faq-list">
+            {
+              faqs.map((f, i) => (
+                <details class="faq-item" open={i === 0}>
+                  <summary>
+                    {f.q}
+                    <Icon name="plus" size={20} />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="form-wrap">
+          <h2>Submit a support request</h2>
+          <p>Have a question about an active engagement or need help with something specific? Fill in the form below.</p>
+          <form data-mailto-form data-subject="Support request">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="first-name">First name</label>
+                <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="last-name">Last name</label>
+                <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="request-type">Request type</label>
+              <select class="form-input" id="request-type" name="request-type">
+                <option value="">Select</option>
+                {requestTypes.map((r) => <option>{r}</option>)}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="details">Details</label>
+              <textarea class="form-input" id="details" name="details" placeholder="Please describe your request" required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Submit request <Icon name="arrow-right" size={16} /></button>
+            <p class="form-note">
+              This opens your email app with your request ready to send. You can also email
+              <a href={`mailto:${site.email}`}>{site.email}</a> directly.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <MailtoFormScript />
+</BaseLayout>
+
+<style>
+  .support-section {
+    padding-top: var(--space-16);
+  }
+
+  .support-channels {
+    margin-bottom: var(--space-20);
+  }
+
+  .support-channels .btn {
+    margin-top: var(--space-2);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .faq-title {
+    font-size: 2.25rem;
+  }
+
+  .faq-intro {
+    font-size: var(--text-base);
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+  }
+</style>

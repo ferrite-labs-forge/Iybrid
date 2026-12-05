@@ -1,0 +1,29 @@
+---
+/**
+ * Temporary behaviour for the contact and support forms until task 9 adds a real form provider.
+ * v3's forms showed "Message sent" without sending anything. Instead, this opens the visitor's
+ * email app with their details filled in, addressed to the site email. Nothing is sent by the site.
+ *
+ * Usage: <form data-mailto-form data-subject="Website enquiry"> with named fields and <label for>.
+ */
+import { site } from '../data/site';
+---
+
+<script is:inline define:vars={{ to: site.email }}>
+  document.querySelectorAll('form[data-mailto-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const lines = [];
+      let name = '';
+      form.querySelectorAll('input, select, textarea').forEach((field) => {
+        if (!field.name || !field.value.trim()) return;
+        const label = form.querySelector(`label[for="${field.id}"]`);
+        lines.push(`${label ? label.textContent.trim() : field.name}: ${field.value.trim()}`);
+        if (field.name === 'first-name' || field.name === 'last-name') name += `${field.value.trim()} `;
+      });
+      const subject = `${form.dataset.subject || 'Website enquiry'}${name ? ` from ${name.trim()}` : ''}`;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;
+    });
+  });
+</script>

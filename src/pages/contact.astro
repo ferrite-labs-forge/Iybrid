@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import MailtoFormScript from '../components/MailtoFormScript.astro';
+import { site } from '../data/site';
+
+const interests = [
+  'Cyber Security',
+  'Cloud IaaS / PaaS',
+  'Cloud SaaS / Microsoft 365',
+  'Desktop Modernisation',
+  'Managed Services',
+  'Infrastructure Engineering',
+  "I'm a candidate looking for work",
+  'General enquiry',
+];
+---
+
+<BaseLayout
+  title="Contact | Iybrid"
+  description="Get in touch with Iybrid, a Canberra-based ICT recruitment and labour hire business. Email us or send a message about your hiring needs or your next role."
+  showCta={false}
+>
+  <PageHero
+    badge="Let's talk"
+    crumbs={[{ label: 'Contact' }]}
+    compact
+    intro="Whether you're a business looking for skilled ICT talent, or a professional seeking a rewarding opportunity, reach out and let's start a conversation."
+  >
+    <Fragment slot="title">We'd love to get<br /><span class="gradient-accent">to</span> know you.</Fragment>
+  </PageHero>
+
+  <section class="section section-light contact-section">
+    <div class="container">
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <h2>Get in touch</h2>
+          <p>Ready to shake things up? Tell us about your needs and we'll get back to you within one business day.</p>
+
+          <ul class="contact-cards" role="list">
+            <li class="contact-card">
+              <Icon name="mail" size={20} />
+              <div class="contact-card-content">
+                <strong>Email</strong>
+                <a class="contact-detail-link" href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+            </li>
+            <li class="contact-card">
+              <Icon name="map-pin" size={20} />
+              <div class="contact-card-content">
+                <strong>Location</strong>
+                Canberra, Australian Capital Territory
+              </div>
+            </li>
+            <li class="contact-card">
+              <Icon name="clock" size={20} />
+              <div class="contact-card-content">
+                <strong>Business hours</strong>
+                Monday to Friday, 8:30am to 5:30pm Canberra time
+              </div>
+            </li>
+          </ul>
+
+          <div class="info-banner">
+            <h2>Prefer to meet?</h2>
+            <p>We're always happy to grab a coffee and have a genuine conversation. No pressure, no sales pitch.</p>
+            <a href={`mailto:${site.email}?subject=Let%27s%20grab%20a%20coffee`} class="btn btn-cyan">
+              Suggest a time <Icon name="coffee" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div class="form-wrap">
+          <h2>Send us a message</h2>
+          <p>Fill in the form and we'll get back to you within one business day.</p>
+          <form data-mailto-form data-subject="Website enquiry">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="first-name">First name</label>
+                <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="last-name">Last name</label>
+                <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="organisation">Organisation</label>
+                <input class="form-input" id="organisation" name="organisation" type="text" autocomplete="organization" placeholder="Acme Pty Ltd" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone</label>
+                <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="interest">Area of interest</label>
+              <select class="form-input" id="interest" name="interest">
+                <option value="">Select a service</option>
+                {interests.map((i) => <option>{i}</option>)}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea class="form-input" id="message" name="message" placeholder="Tell us about your needs or the type of opportunity you're looking for" required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send message <Icon name="arrow-right" size={16} /></button>
+            <p class="form-note">
+              This opens your email app with your message ready to send. You can also email
+              <a href={`mailto:${site.email}`}>{site.email}</a> directly.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <MailtoFormScript />
+</BaseLayout>
+
+<style>
+  .contact-section {
+    padding-top: var(--space-20);
+  }
+</style>

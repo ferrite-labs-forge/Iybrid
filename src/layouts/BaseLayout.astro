@@ -50,14 +50,19 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <Footer />
 
     <script>
-      const targets = document.querySelectorAll('.reveal');
+      const targets = document.querySelectorAll('.reveal, .reveal-stagger');
       if (document.documentElement.classList.contains('motion-ok') && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                entry.target.classList.add('in');
-                io.unobserve(entry.target);
+                const el = entry.target;
+                el.classList.add('in');
+                io.unobserve(el);
+                if (el.classList.contains('reveal-stagger')) {
+                  // Drop the stagger rules once done so card hover transitions apply normally.
+                  window.setTimeout(() => el.classList.remove('reveal-stagger'), 1200);
+                }
               }
             });
           },

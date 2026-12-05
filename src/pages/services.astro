@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Marquee from '../components/Marquee.astro';
+import FeatureTiles from '../components/FeatureTiles.astro';
+import Icon from '../components/Icon.astro';
+import { servicesMarqueeItems } from '../data/specialisms';
+import type { IconName } from '../data/icons';
+
+type Card = { icon: IconName; title: string; body: string; tags: string[] };
+
+const saasCards: Card[] = [
+  {
+    icon: 'apps',
+    title: 'Microsoft 365',
+    body: 'M365 specialists across Exchange, Teams, SharePoint, Intune and the broader Microsoft ecosystem.',
+    tags: ['Exchange', 'Teams', 'SharePoint'],
+  },
+  {
+    icon: 'refresh',
+    title: 'SaaS Migrations',
+    body: 'Professionals experienced in planning and executing complex SaaS migrations with minimal disruption.',
+    tags: ['M365', 'Workspace', 'ServiceNow'],
+  },
+  {
+    icon: 'settings-2',
+    title: 'Advanced Configuration',
+    body: 'Experts in configuring SaaS platforms to meet your security, compliance and productivity requirements.',
+    tags: ['Security', 'Automation', 'Governance'],
+  },
+];
+
+const managedCards: Card[] = [
+  {
+    icon: 'headset',
+    title: 'Service Desk',
+    body: 'L1/L2/L3 support professionals for on-site, remote or hybrid delivery models.',
+    tags: ['L1/L2/L3', 'ITSM', 'ServiceNow'],
+  },
+  {
+    icon: 'package',
+    title: 'Application Delivery',
+    body: 'Specialists in deploying and managing applications across virtualised and cloud-native environments.',
+    tags: ['Citrix', 'AVD', 'App-V'],
+  },
+  {
+    icon: 'activity',
+    title: 'Monitoring & Operations',
+    body: 'NOC and operations professionals keeping your environment healthy, secure and performing.',
+    tags: ['SIEM', 'NOC', 'Automation'],
+  },
+];
+---
+
+<BaseLayout
+  title="Services | Iybrid"
+  description="ICT recruitment and labour hire across cyber security, cloud IaaS/PaaS, cloud SaaS, desktop modernisation, managed services and infrastructure engineering."
+>
+  <PageHero
+    badge="Our capabilities"
+    crumbs={[{ label: 'Services' }]}
+    intro="From cyber security to cloud infrastructure, we connect Australian businesses with the skilled professionals they need to deliver on their most critical technology objectives."
+  >
+    <Fragment slot="title">ICT talent across<br /><span class="gradient-accent">every</span> vertical.</Fragment>
+    <Fragment slot="actions">
+      <a href="/contact.html" class="btn btn-primary">Discuss your requirements <Icon name="arrow-right" size={16} /></a>
+      <a href="#cyber" class="btn btn-ghost">Browse services</a>
+    </Fragment>
+  </PageHero>
+
+  <Marquee label="Our specialisms" items={servicesMarqueeItems} />
+
+  <section class="section section-light" id="cyber">
+    <div class="container">
+      <div class="split-layout reveal">
+        <div class="split-content">
+          <p class="eyebrow">01 · Cyber Security</p>
+          <h2 class="section-title">Protect what<br /><span class="serif-accent">matters</span> most.</h2>
+          <p>
+            Iybrid provides tailored cyber security personnel to protect your organisation's critical assets. Our
+            professionals specialise in safeguarding systems, identifying vulnerabilities and implementing robust
+            defences against evolving threats.
+          </p>
+          <p>
+            Whether you need strategic advice, compliance support or hands-on expertise, we can help you find the people
+            to keep your security posture strong and aligned with your mission.
+          </p>
+          <a href="/cyber-security.html" class="btn btn-dark">Explore Cyber Security <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <FeatureTiles
+          tiles={[
+            { icon: 'shield-check', title: 'Threat Detection', text: 'SOC analysts, SIEM engineers, incident response' },
+            { icon: 'file-certificate', title: 'Compliance', text: 'Essential Eight, ISO 27001, NIST, government frameworks' },
+            { icon: 'search', title: 'Assessments', text: 'Vulnerability assessments, penetration testing' },
+            { icon: 'building-bank', title: 'GRC', text: 'Governance, risk and compliance specialists' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark on-dark" id="cloud">
+    <div class="container">
+      <div class="split-layout reverse reveal">
+        <FeatureTiles
+          tiles={[
+            { icon: 'brand-azure', title: 'Azure', text: 'Engineers for migrations, management and optimisation' },
+            { icon: 'brand-aws', title: 'AWS', text: 'Cloud architects and engineers across the AWS portfolio' },
+            { icon: 'cloud-upload', title: 'Migrations', text: 'Specialists in safe, structured cloud migration projects' },
+            { icon: 'lock', title: 'Cloud Security', text: 'Professionals securing your cloud environment end to end' },
+          ]}
+        />
+        <div class="split-content">
+          <p class="eyebrow">02 · Cloud IaaS &amp; PaaS</p>
+          <h2 class="section-title">Cloud expertise,<br /><span class="serif-accent">delivered</span> to you.</h2>
+          <p>Iybrid connects buyers with Cloud PaaS and IaaS professionals who deliver tailored solutions.</p>
+          <p>
+            Whether you need help with secure migrations, optimising cloud environments or meeting compliance
+            requirements, we find people with the knowledge and experience to do the job well.
+          </p>
+          <a href="/contact.html" class="btn btn-primary">Find cloud talent <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light" id="saas">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">03 · Cloud SaaS</p>
+        <h2 class="section-title">SaaS professionals<br />who <span class="serif-accent">deliver</span>.</h2>
+        <p class="section-intro">
+          We connect buyers with experienced SaaS professionals to improve collaboration, productivity and security.
+          From migrations to advanced configuration, we cater for a wide range of platforms.
+        </p>
+      </div>
+      <ul class="cap-grid reveal-stagger" role="list">
+        {
+          saasCards.map((c) => (
+            <li class="cap-card">
+              <div class="cap-icon"><Icon name={c.icon} size={22} /></div>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+              <ul class="cap-tags" aria-label="Examples">{c.tags.map((t) => <li class="cap-tag">{t}</li>)}</ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-cream" id="desktop">
+    <div class="container">
+      <div class="split-layout reveal">
+        <div class="split-content">
+          <p class="eyebrow">04 · Desktop Modernisation</p>
+          <h2 class="section-title">Modern workplaces,<br /><span class="serif-accent">skilled</span> hands.</h2>
+          <p>
+            Iybrid links buyers with skilled professionals experienced in modernising desktop environments using a range
+            of enterprise solutions. We provide people who improve end-user experience, strengthen security and
+            streamline management.
+          </p>
+          <p>
+            Whether you're deploying virtual desktops or upgrading to modern platforms, we find candidates with the right
+            experience for the job.
+          </p>
+          <a href="/contact.html" class="btn btn-dark">Find desktop talent <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <FeatureTiles
+          light
+          tiles={[
+            { icon: 'device-laptop', title: 'Microsoft Intune', text: 'Endpoint management and device compliance specialists' },
+            { icon: 'server-2', title: 'Azure Virtual Desktop', text: 'AVD deployment, management and optimisation' },
+            { icon: 'shield', title: 'Endpoint Security', text: 'Securing modern endpoint environments at scale' },
+            { icon: 'refresh', title: 'Windows Migrations', text: 'Structured Windows 11 and platform upgrade projects' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light" id="managed">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">05 · Managed Services</p>
+        <h2 class="section-title">Application delivery<br /><span class="serif-accent">professionals</span>.</h2>
+        <p class="section-intro">
+          Iybrid connects buyers with people who specialise in application delivery and service operations across
+          diverse environments, matched to your organisation's needs.
+        </p>
+      </div>
+      <ul class="cap-grid reveal-stagger" role="list">
+        {
+          managedCards.map((c) => (
+            <li class="cap-card">
+              <div class="cap-icon"><Icon name={c.icon} size={22} /></div>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+              <ul class="cap-tags" aria-label="Examples">{c.tags.map((t) => <li class="cap-tag">{t}</li>)}</ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-dark on-dark" id="infra">
+    <div class="container">
+      <div class="split-layout reverse reveal">
+        <FeatureTiles
+          tiles={[
+            { icon: 'network', title: 'Networking', text: 'LAN/WAN, SD-WAN and enterprise network engineers' },
+            { icon: 'server', title: 'Server & Storage', text: 'On-premises and hybrid server and storage specialists' },
+            { icon: 'database-export', title: 'Backup & DR', text: 'Backup, recovery and business continuity professionals' },
+            { icon: 'topology-star', title: 'Hybrid Infrastructure', text: 'Engineers bridging on-premises and cloud environments' },
+          ]}
+        />
+        <div class="split-content">
+          <p class="eyebrow">06 · Infrastructure Engineering</p>
+          <h2 class="section-title">Built to last.<br /><span class="serif-accent">Engineered</span> to scale.</h2>
+          <p>
+            Iybrid links buyers with skilled infrastructure engineers who design, deploy and manage robust IT
+            environments. We provide professionals experienced in on-premises, hybrid and cloud infrastructure.
+          </p>
+          <p>We look for people who keep your systems secure, scalable and ready for your organisation's changing needs.</p>
+          <a href="/contact.html" class="btn btn-primary">Discuss your project <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,157 @@
+---
+/**
+ * Dark hero used at the top of every interior page (v3 .page-hero):
+ * breadcrumb trail, badge, title with a gradient serif accent, intro and optional buttons.
+ * Put the title in the "title" slot so it can mix plain text and <span class="gradient-accent">.
+ */
+import Icon from './Icon.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  badge: string;
+  intro: string;
+  /** Trail after "Home". The last item is the current page and has no href. */
+  crumbs: Crumb[];
+  /** Less bottom padding, for pages where content follows straight on (contact, support). */
+  compact?: boolean;
+}
+
+const { badge, intro, crumbs, compact = false } = Astro.props;
+const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
+---
+
+<section class:list={['page-hero', 'on-dark', { compact }]}>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="page-hero-inner container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        {
+          trail.map((c, i) => (
+            <li>
+              {i > 0 && <Icon name="chevron-right" size={14} />}
+              {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <p class="hero-badge">{badge}</p>
+    <h1 class="page-title"><slot name="title" /></h1>
+    <p class="page-hero-sub">{intro}</p>
+    {
+      Astro.slots.has('actions') && (
+        <div class="page-hero-actions">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-on-dark);
+    padding: var(--space-40) var(--gutter) var(--space-20);
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(0, 196, 204, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(10, 35, 80, 0.4) 0%, transparent 60%),
+      var(--color-bg);
+  }
+
+  .page-hero.compact {
+    padding-bottom: var(--space-12);
+  }
+
+  .page-hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  .page-hero-inner {
+    position: relative;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    color: var(--color-on-dark-faint);
+    margin-bottom: var(--space-8);
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .breadcrumb :global(svg) {
+    opacity: 0.6;
+  }
+
+  .breadcrumb a {
+    transition: color var(--duration-fast);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-cyan-bright);
+  }
+
+  .breadcrumb [aria-current='page'] {
+    color: var(--color-on-dark-soft);
+  }
+
+  .page-title {
+    font-size: var(--text-display-page);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    margin-bottom: 1.75rem;
+    max-width: 900px;
+  }
+
+  .page-hero-sub {
+    font-size: var(--text-lead);
+    color: var(--color-on-dark-muted);
+    line-height: var(--leading-relaxed);
+    max-width: 620px;
+    margin-bottom: 2.75rem;
+  }
+
+  .page-hero.compact .page-hero-sub {
+    margin-bottom: 0;
+  }
+
+  .page-hero-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 600px) {
+    .page-hero {
+      padding: var(--space-32) var(--space-4) var(--space-16);
+    }
+
+    .page-hero.compact {
+      padding-bottom: var(--space-10);
+    }
+  }
+</style>
