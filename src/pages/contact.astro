@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import MailtoFormScript from '../components/MailtoFormScript.astro';
+import SiteForm from '../components/SiteForm.astro';
 import { site } from '../data/site';
 
 const interests = [
@@ -74,7 +74,7 @@ const interests = [
         <div class="form-wrap">
           <h2>Send us a message</h2>
           <p>Fill in the form and we'll get back to you within one business day.</p>
-          <form data-mailto-form data-subject="Website enquiry">
+          <SiteForm subject="Website enquiry" submitLabel="Send message">
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="first-name">First name</label>
@@ -110,17 +110,11 @@ const interests = [
               <label class="form-label" for="message">Message</label>
               <textarea class="form-input" id="message" name="message" placeholder="Tell us about your needs or the type of opportunity you're looking for" required></textarea>
             </div>
-            <button type="submit" class="form-submit">Send message <Icon name="arrow-right" size={16} /></button>
-            <p class="form-note">
-              This opens your email app with your message ready to send. You can also email
-              <a href={`mailto:${site.email}`}>{site.email}</a> directly.
-            </p>
-          </form>
+          </SiteForm>
         </div>
       </div>
     </div>
   </section>
-  <MailtoFormScript />
 </BaseLayout>
 
 <style>

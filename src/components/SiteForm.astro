@@ -1,0 +1,161 @@
+---
+/**
+ * Contact and support forms (task 9).
+ *
+ * When PUBLIC_CONTACT_FORM_ENDPOINT is set at build time, the form posts to that form provider
+ * (Formspree by default; any service that accepts a standard form POST and answers JSON works).
+ * Spam protection: a hidden "_gotcha" honeypot field that the provider discards, a minimum
+ * fill-in time checked in the browser, and the provider's own spam filtering.
+ *
+ * Without the variable, the form falls back to opening the visitor's email app with their
+ * message filled in (the pre-task-9 behaviour), so a missing setting never loses a message.
+ *
+ * Put the fields in the default slot, each with a name and a <label for>.
+ */
+import { PUBLIC_CONTACT_FORM_ENDPOINT } from 'astro:env/client';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  /** Email subject line, e.g. "Website enquiry". */
+  subject: string;
+  submitLabel: string;
+}
+
+const { subject, submitLabel } = Astro.props;
+const raw = (PUBLIC_CONTACT_FORM_ENDPOINT ?? '').trim();
+const endpoint = raw.startsWith('https://') ? raw : '';
+---
+
+<form
+  data-site-form
+  data-subject={subject}
+  data-email={site.email}
+  data-endpoint={endpoint || undefined}
+  action={endpoint || undefined}
+  method={endpoint ? 'post' : undefined}
+>
+  {endpoint && <input type="hidden" name="_subject" value={subject} />}
+  <div class="form-trap" aria-hidden="true">
+    <label for={`${subject.replace(/\W+/g, '-').toLowerCase()}-gotcha`}>Leave this field empty</label>
+    <input type="text" id={`${subject.replace(/\W+/g, '-').toLowerCase()}-gotcha`} name="_gotcha" tabindex="-1" autocomplete="off" />
+  </div>
+  <slot />
+  <button type="submit" class="form-submit">{submitLabel} <Icon name="arrow-right" size={16} /></button>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+  <p class="form-note">
+    {
+      endpoint ? (
+        <>We'll only use your details to reply to you. You can also email <a href={`mailto:${site.email}`}>{site.email}</a> directly.</>
+      ) : (
+        <>This opens your email app with your message ready to send. You can also email <a href={`mailto:${site.email}`}>{site.email}</a> directly.</>
+      )
+    }
+  </p>
+</form>
+
+<script>
+  /** Forms filled in faster than this are almost certainly bots. */
+  const MIN_FILL_MS = 3000;
+  const loadedAt = Date.now();
+
+  function fieldLines(form: HTMLFormElement): { lines: string[]; name: string } {
+    const lines: string[] = [];
+    let name = '';
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((field) => {
+      if (!field.name || field.name.startsWith('_') || !field.value.trim()) return;
+      const label = form.querySelector(`label[for="${field.id}"]`);
+      lines.push(`${label?.textContent?.trim() || field.name}: ${field.value.trim()}`);
+      if (field.name === 'first-name' || field.name === 'last-name') name += `${field.value.trim()} `;
+    });
+    return { lines, name: name.trim() };
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-site-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const email = form.dataset.email ?? '';
+    const subject = form.dataset.subject || 'Website enquiry';
+
+    const show = (message: string, kind: 'ok' | 'error' | 'busy') => {
+      status.hidden = false;
+      status.dataset.kind = kind;
+      status.textContent = message;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const trap = form.querySelector<HTMLInputElement>('input[name="_gotcha"]');
+      if (trap?.value) return; // Bot: drop quietly.
+
+      if (Date.now() - loadedAt < MIN_FILL_MS) {
+        show('Please take a moment to check your details, then send again.', 'error');
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        const { lines, name } = fieldLines(form);
+        const fullSubject = `${subject}${name ? ` from ${name}` : ''}`;
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;
+        return;
+      }
+
+      button.disabled = true;
+      show('Sending…', 'busy');
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        form.reset();
+        show("Thanks, your message has been sent. We'll be in touch soon.", 'ok');
+      } catch {
+        show(`Sorry, your message couldn't be sent. Please try again, or email ${email}.`, 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-status {
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    text-align: center;
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+
+  .form-status[data-kind='ok'] {
+    background: var(--color-cyan-wash);
+    border: 1px solid var(--color-cyan-border);
+  }
+
+  .form-status[data-kind='error'] {
+    background: #fdf0ef;
+    border: 1px solid #e8b4ae;
+    color: #8a1c12;
+  }
+
+  .form-submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+</style>

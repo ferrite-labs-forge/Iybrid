@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import MailtoFormScript from '../components/MailtoFormScript.astro';
+import SiteForm from '../components/SiteForm.astro';
 import { site } from '../data/site';
 
 const faqs = [
@@ -99,7 +99,7 @@ const requestTypes = [
         <div class="form-wrap">
           <h2>Submit a support request</h2>
           <p>Have a question about an active engagement or need help with something specific? Fill in the form below.</p>
-          <form data-mailto-form data-subject="Support request">
+          <SiteForm subject="Support request" submitLabel="Submit request">
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="first-name">First name</label>
@@ -125,17 +125,11 @@ const requestTypes = [
               <label class="form-label" for="details">Details</label>
               <textarea class="form-input" id="details" name="details" placeholder="Please describe your request" required></textarea>
             </div>
-            <button type="submit" class="form-submit">Submit request <Icon name="arrow-right" size={16} /></button>
-            <p class="form-note">
-              This opens your email app with your request ready to send. You can also email
-              <a href={`mailto:${site.email}`}>{site.email}</a> directly.
-            </p>
-          </form>
+          </SiteForm>
         </div>
       </div>
     </div>
   </section>
-  <MailtoFormScript />
 </BaseLayout>
 
 <style>
