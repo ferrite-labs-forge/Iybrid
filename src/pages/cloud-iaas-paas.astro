@@ -1,0 +1,67 @@
+---
+import SpecialismPage from '../components/SpecialismPage.astro';
+import type { Discipline } from '../components/SpecialismPage.astro';
+import { howWeWorkTiles } from '../data/specialisms';
+
+const disciplines: Discipline[] = [
+  {
+    icon: 'brand-azure',
+    title: 'Microsoft Azure',
+    body: 'Azure engineers and administrators who build, run and improve workloads across compute, networking and storage.',
+    tags: ['Azure', 'Landing Zones', 'Networking'],
+  },
+  {
+    icon: 'brand-aws',
+    title: 'Amazon Web Services',
+    body: 'AWS architects and engineers across the core AWS services, from account structure to day-to-day operations.',
+    tags: ['AWS', 'EC2', 'VPC'],
+  },
+  {
+    icon: 'cloud-upload',
+    title: 'Cloud Migration',
+    body: 'Specialists who plan and carry out structured moves from on-premises or between clouds, with minimal disruption.',
+    tags: ['Discovery', 'Lift & Shift', 'Re-platform'],
+  },
+  {
+    icon: 'topology-star',
+    title: 'Cloud Architecture',
+    body: 'Architects who design secure, cost-aware cloud environments that fit your organisation and its obligations.',
+    tags: ['Design', 'Governance', 'FinOps'],
+  },
+  {
+    icon: 'settings-2',
+    title: 'Platform & DevOps',
+    body: 'Engineers who automate provisioning and delivery with infrastructure as code and CI/CD pipelines.',
+    tags: ['Terraform', 'Bicep', 'CI/CD'],
+  },
+  {
+    icon: 'cloud-lock',
+    title: 'Cloud Security',
+    body: 'Professionals who secure cloud platforms end to end, from identity and policy through to monitoring.',
+    tags: ['CSPM', 'Policy', 'Identity'],
+  },
+];
+---
+
+<SpecialismPage
+  title="Cloud IaaS and PaaS recruitment | Iybrid"
+  description="Cloud IaaS and PaaS professionals for Australian organisations: Azure, AWS, cloud migration, architecture, platform engineering and cloud security."
+  name="Cloud IaaS & PaaS"
+  intro="Iybrid connects organisations with Cloud IaaS and PaaS professionals. Whether you need help with a secure migration, a better-run environment or meeting compliance requirements, we find people with the knowledge and experience to do the job well."
+  heroCta="Find cloud talent"
+  disciplinesIntro="From architects who set the direction to engineers who keep the platform running, we find cloud professionals for each stage of the work."
+  disciplines={disciplines}
+  whyEyebrow="How we work"
+  whyBody={[
+    'Cloud platforms change quickly, and the skills that matter change with them. Finding someone who knows your platform and understands your environment takes more than matching keywords.',
+    'We take the time to understand the work, the team and the constraints you operate under, then look for people who fit all three.',
+  ]}
+  whyCta="Talk to us about cloud talent"
+  tiles={howWeWorkTiles}
+>
+  <!-- LUKE: The Cloud Architecture and Platform & DevOps cards are new (v3 only listed Azure, AWS, migrations and cloud security). Remove any area Iybrid doesn't recruit for. -->
+  <!-- LUKE: The four 'How we work' tiles are shared by the five newer specialism pages (src/data/specialisms.ts). Check 'Contract, labour hire and permanent placements' matches what Iybrid offers. -->
+  <Fragment slot="title">Cloud expertise,<br /><span class="gradient-accent">delivered</span> to you.</Fragment>
+  <Fragment slot="disciplines-title">Cloud specialists<br />for <span class="serif-accent">every</span> stage.</Fragment>
+  <Fragment slot="why-title">The right skills<br />for <span class="serif-accent">your</span> platform.</Fragment>
+</SpecialismPage>

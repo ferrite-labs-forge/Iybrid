@@ -1,6 +1,6 @@
 /**
  * The six ICT specialisms, used by the home page cards and the marquee strips.
- * Summaries are the v3 home page card copy. Anchors match the sections on services.html.
+ * Summaries are the v3 home page card copy. Each links to its own specialism page.
  */
 import type { IconName } from './icons';
 
@@ -21,31 +21,31 @@ export const specialisms: Specialism[] = [
   },
   {
     name: 'Cloud IaaS & PaaS',
-    href: '/services.html#cloud',
+    href: '/cloud-iaas-paas.html',
     icon: 'cloud-computing',
     summary: 'Expert engineers for secure cloud migrations, environment optimisation and compliance.',
   },
   {
     name: 'Cloud SaaS',
-    href: '/services.html#saas',
+    href: '/cloud-saas.html',
     icon: 'apps',
     summary: 'SaaS specialists across Microsoft 365, ServiceNow and the full collaboration stack.',
   },
   {
     name: 'Desktop Modernisation',
-    href: '/services.html#desktop',
+    href: '/desktop-modernisation.html',
     icon: 'device-laptop',
     summary: 'Professionals modernising end-user environments at enterprise scale with Intune and AVD.',
   },
   {
     name: 'Managed Services',
-    href: '/services.html#managed',
+    href: '/managed-services.html',
     icon: 'settings',
     summary: 'Application delivery and service operations professionals across virtualised and cloud-native stacks.',
   },
   {
     name: 'Infrastructure Engineering',
-    href: '/services.html#infra',
+    href: '/infrastructure-engineering.html',
     icon: 'network',
     summary: 'Engineers designing and operating robust IT environments: on-premises, hybrid and cloud-native.',
   },
@@ -69,4 +69,15 @@ export const servicesMarqueeItems: { icon: IconName; text: string }[] = [
   { icon: 'device-laptop', text: 'Desktop Modernisation' },
   { icon: 'settings', text: 'Managed Services' },
   { icon: 'network', text: 'Infrastructure Engineering' },
+];
+
+/**
+ * Tiles for the "how we work" panel on the five newer specialism pages (task 6).
+ * Kept to facts already on the site: ICT-only focus, the engagement types, Canberra base.
+ */
+export const howWeWorkTiles: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'heart-handshake', title: 'People first', text: 'We take time to understand the role, the team and the person' },
+  { icon: 'users', title: 'ICT only', text: 'We recruit across six ICT specialisms and nothing else' },
+  { icon: 'file-certificate', title: 'Contract or permanent', text: 'Contract, labour hire and permanent placements' },
+  { icon: 'map-pin', title: 'Canberra based', text: 'Local knowledge of the Canberra ICT market' },
 ];

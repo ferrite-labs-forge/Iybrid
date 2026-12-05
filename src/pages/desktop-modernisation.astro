@@ -1,0 +1,67 @@
+---
+import SpecialismPage from '../components/SpecialismPage.astro';
+import type { Discipline } from '../components/SpecialismPage.astro';
+import { howWeWorkTiles } from '../data/specialisms';
+
+const disciplines: Discipline[] = [
+  {
+    icon: 'device-laptop',
+    title: 'Microsoft Intune',
+    body: 'Endpoint management specialists who enrol, configure and keep devices compliant with Intune.',
+    tags: ['Intune', 'Autopilot', 'Compliance'],
+  },
+  {
+    icon: 'server-2',
+    title: 'Virtual Desktops',
+    body: 'Engineers who design, deploy and tune virtual desktop environments, including Azure Virtual Desktop and Citrix.',
+    tags: ['AVD', 'Citrix', 'Windows 365'],
+  },
+  {
+    icon: 'refresh',
+    title: 'Windows Migrations',
+    body: 'Professionals who run structured Windows 11 and platform upgrade projects, from pilot to full rollout.',
+    tags: ['Windows 11', 'Pilots', 'Rollout'],
+  },
+  {
+    icon: 'package',
+    title: 'Application Packaging',
+    body: 'Packaging and deployment specialists who get applications onto modern desktops reliably.',
+    tags: ['MSIX', 'App-V', 'Win32'],
+  },
+  {
+    icon: 'shield',
+    title: 'Endpoint Security',
+    body: 'Specialists who secure modern endpoints at scale, from hardening baselines to threat protection.',
+    tags: ['Defender', 'Baselines', 'Essential Eight'],
+  },
+  {
+    icon: 'headset',
+    title: 'End-User Experience',
+    body: 'Professionals who measure and improve how desktops perform for the people who use them every day.',
+    tags: ['Monitoring', 'Support', 'Digital Workplace'],
+  },
+];
+---
+
+<SpecialismPage
+  title="Desktop Modernisation recruitment | Iybrid"
+  description="Desktop modernisation professionals for Australian organisations: Intune, virtual desktops, Windows migrations, application packaging, endpoint security and end-user experience."
+  name="Desktop Modernisation"
+  intro="Iybrid links organisations with skilled professionals experienced in modernising desktop environments. We find people who improve the end-user experience, strengthen security and simplify management."
+  heroCta="Find desktop talent"
+  disciplinesIntro="Whether you're deploying virtual desktops or upgrading to modern platforms, we find candidates with the right experience for the job."
+  disciplines={disciplines}
+  whyEyebrow="How we work"
+  whyBody={[
+    'A desktop project is felt by every person in the organisation. The people delivering it need sound technical skills and an understanding of how change affects users.',
+    'We take the time to understand your environment, your timeline and your users, then look for people who can deliver with as little disruption as possible.',
+  ]}
+  whyCta="Talk to us about desktop talent"
+  tiles={howWeWorkTiles}
+>
+  <!-- LUKE: Application Packaging and End-User Experience cards are new, and the Virtual Desktops card adds Citrix and Windows 365. Confirm these fit. -->
+  <!-- LUKE: The four 'How we work' tiles are shared by the five newer specialism pages (src/data/specialisms.ts). Check 'Contract, labour hire and permanent placements' matches what Iybrid offers. -->
+  <Fragment slot="title">Modern workplaces,<br /><span class="gradient-accent">skilled</span> hands.</Fragment>
+  <Fragment slot="disciplines-title">Desktop specialists<br />across the <span class="serif-accent">whole</span> lifecycle.</Fragment>
+  <Fragment slot="why-title">Change that<br /><span class="serif-accent">lands</span> well.</Fragment>
+</SpecialismPage>

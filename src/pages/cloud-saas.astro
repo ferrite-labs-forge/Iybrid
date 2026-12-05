@@ -1,0 +1,67 @@
+---
+import SpecialismPage from '../components/SpecialismPage.astro';
+import type { Discipline } from '../components/SpecialismPage.astro';
+import { howWeWorkTiles } from '../data/specialisms';
+
+const disciplines: Discipline[] = [
+  {
+    icon: 'apps',
+    title: 'Microsoft 365',
+    body: 'M365 specialists across Exchange Online, Teams, SharePoint, OneDrive and the broader Microsoft ecosystem.',
+    tags: ['Exchange', 'Teams', 'SharePoint'],
+  },
+  {
+    icon: 'refresh',
+    title: 'SaaS Migrations',
+    body: 'Professionals experienced in planning and carrying out complex SaaS migrations with minimal disruption.',
+    tags: ['Tenant to Tenant', 'Mail', 'Content'],
+  },
+  {
+    icon: 'settings-2',
+    title: 'Advanced Configuration',
+    body: 'Specialists who configure SaaS platforms to meet your security, compliance and productivity requirements.',
+    tags: ['Security', 'Automation', 'Governance'],
+  },
+  {
+    icon: 'headset',
+    title: 'ServiceNow',
+    body: 'ServiceNow developers, administrators and consultants across IT service management and workflow.',
+    tags: ['ITSM', 'Workflow', 'Admin'],
+  },
+  {
+    icon: 'lock',
+    title: 'Identity & Collaboration Security',
+    body: 'Professionals who protect collaboration platforms with identity, data protection and information governance.',
+    tags: ['Entra ID', 'Purview', 'DLP'],
+  },
+  {
+    icon: 'bulb',
+    title: 'Adoption & Change',
+    body: 'Adoption and change specialists who help people get real value from new tools once they go live.',
+    tags: ['Training', 'Change', 'Adoption'],
+  },
+];
+---
+
+<SpecialismPage
+  title="Cloud SaaS recruitment | Iybrid"
+  description="Cloud SaaS professionals for Australian organisations: Microsoft 365, SaaS migrations, platform configuration, ServiceNow, collaboration security and adoption."
+  name="Cloud SaaS"
+  intro="We connect organisations with experienced SaaS professionals who improve collaboration, productivity and security. From migrations to advanced configuration, we cover a wide range of platforms."
+  heroCta="Find SaaS talent"
+  disciplinesIntro="SaaS work spans technology and people. We find specialists for both: the engineers who configure the platform and the people who help your staff use it."
+  disciplines={disciplines}
+  whyEyebrow="How we work"
+  whyBody={[
+    'SaaS platforms touch almost everyone in an organisation, so the people who run them need technical depth and good judgement about how changes land.',
+    'We take the time to understand your platforms, your users and what you are trying to achieve, then look for people who fit.',
+  ]}
+  whyCta="Talk to us about SaaS talent"
+  tiles={howWeWorkTiles}
+>
+  <!-- LUKE: ServiceNow, Identity & Collaboration Security and Adoption & Change cards are new. v3 mentioned ServiceNow in passing; confirm Iybrid recruits for all three. -->
+  <!-- LUKE: The four 'How we work' tiles are shared by the five newer specialism pages (src/data/specialisms.ts). Check 'Contract, labour hire and permanent placements' matches what Iybrid offers. -->
+  <Fragment slot="title">SaaS professionals<br />who <span class="gradient-accent">deliver</span>.</Fragment>
+  <Fragment slot="disciplines-title">From configuration<br />to <span class="serif-accent">adoption</span>.</Fragment>
+  <Fragment slot="why-title">Platforms that<br /><span class="serif-accent">work</span> for people.</Fragment>
+</SpecialismPage>

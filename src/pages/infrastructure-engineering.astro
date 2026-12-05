@@ -1,0 +1,67 @@
+---
+import SpecialismPage from '../components/SpecialismPage.astro';
+import type { Discipline } from '../components/SpecialismPage.astro';
+import { howWeWorkTiles } from '../data/specialisms';
+
+const disciplines: Discipline[] = [
+  {
+    icon: 'network',
+    title: 'Networking',
+    body: 'LAN, WAN, SD-WAN and enterprise network engineers who design and run connected environments.',
+    tags: ['LAN/WAN', 'SD-WAN', 'Firewalls'],
+  },
+  {
+    icon: 'server',
+    title: 'Server & Storage',
+    body: 'On-premises and hybrid server and storage specialists, from build through to capacity planning.',
+    tags: ['Windows Server', 'SAN', 'NAS'],
+  },
+  {
+    icon: 'server-2',
+    title: 'Virtualisation',
+    body: 'Engineers who build and manage virtualised platforms that make the most of your hardware.',
+    tags: ['VMware', 'Hyper-V', 'Nutanix'],
+  },
+  {
+    icon: 'database-export',
+    title: 'Backup & Disaster Recovery',
+    body: 'Backup, recovery and business continuity professionals who make sure you can get back up when it matters.',
+    tags: ['Backup', 'DR', 'Continuity'],
+  },
+  {
+    icon: 'topology-star',
+    title: 'Hybrid Infrastructure',
+    body: 'Engineers who connect on-premises and cloud environments so they work as one.',
+    tags: ['Hybrid', 'Connectivity', 'Identity'],
+  },
+  {
+    icon: 'building',
+    title: 'Data Centre',
+    body: 'Data centre engineers and technicians for build, relocation, cabling and ongoing operations.',
+    tags: ['Racking', 'Cabling', 'Relocation'],
+  },
+];
+---
+
+<SpecialismPage
+  title="Infrastructure Engineering recruitment | Iybrid"
+  description="Infrastructure engineers for Australian organisations: networking, server and storage, virtualisation, backup and disaster recovery, hybrid infrastructure and data centre."
+  name="Infrastructure Engineering"
+  intro="Iybrid links organisations with skilled infrastructure engineers who design, deploy and manage robust IT environments, whether on-premises, hybrid or cloud."
+  heroCta="Find infrastructure talent"
+  disciplinesIntro="Strong infrastructure underpins everything else in IT. We find engineers across the full stack, from the network up."
+  disciplines={disciplines}
+  whyEyebrow="How we work"
+  whyBody={[
+    'Infrastructure work is rarely seen when it goes well and always noticed when it does not. You need engineers who are careful, thorough and able to work within your change processes.',
+    "We take the time to understand your environment and your organisation's changing needs, then look for people who will keep your systems secure, scalable and ready.",
+  ]}
+  whyCta="Talk to us about infrastructure talent"
+  tiles={howWeWorkTiles}
+>
+  <!-- LUKE: Virtualisation and Data Centre cards are new. Confirm Iybrid recruits for these roles. -->
+  <!-- LUKE: The four 'How we work' tiles are shared by the five newer specialism pages (src/data/specialisms.ts). Check 'Contract, labour hire and permanent placements' matches what Iybrid offers. -->
+  <Fragment slot="title">Built to last.<br /><span class="gradient-accent">Engineered</span> to scale.</Fragment>
+  <Fragment slot="disciplines-title">Engineers from<br />the network <span class="serif-accent">up</span>.</Fragment>
+  <Fragment slot="why-title">Foundations you<br />can <span class="serif-accent">rely</span> on.</Fragment>
+</SpecialismPage>
