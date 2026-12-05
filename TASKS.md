@@ -1,0 +1,25 @@
+# Iybrid website — task list
+
+Work top to bottom. One task per pull request. Tick the box in the same PR.
+
+## Phase 1 — Foundation
+- [ ] **1. Import and preserve v3.** Move the existing v3 site (6 pages + Python build scripts) into `/legacy/` unchanged. Add a README noting it is reference-only.
+- [ ] **2. Scaffold Astro.** Create the Astro project, design tokens (colours, type scale, spacing, radii, glass effect) extracted from v3, and shared layout with nav, footer and CTA band matching v3.
+- [ ] **3. Migrate pages.** Rebuild index, about, services, cyber-security, contact and support in Astro so they visually match v3. Move inline base64 logos to `/public/brand/` files.
+- [ ] **4. CI checks.** GitHub Actions workflow on every PR: build, link check, Lighthouse CI against the definition-of-done thresholds.
+- [ ] **5. Deploy pipeline.** GitHub Actions workflow: on merge to `main`, build and upload `dist/` to VentraIP `public_html` over FTPS using SamKirkland/FTP-Deploy-Action. The deploy job must use the GitHub Environment `production` (which holds secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and requires Luke's approval). Set workflow `permissions: contents: read`, pin third-party actions to a full commit SHA, and never use `pull_request_target`. No delete/mirror mode. Add a manual `workflow_dispatch` trigger and a dry-run option. Document the setup in the README.
+
+## Phase 2 — Content
+- [ ] **6. Specialism pages.** Create pages for Cloud IaaS/PaaS, Cloud SaaS, Desktop Modernisation, Managed Services and Infrastructure Engineering, using cyber-security as the template. Copy must follow the editorial rules; mark any sentence needing Luke's input with `<!-- LUKE: -->`.
+- [ ] **7. Candidates page.** A page for ICT professionals looking for contract or permanent roles: how Iybrid works with candidates, security clearance guidance in general terms, and a contact path.
+- [ ] **8. Employers page.** How Iybrid works with organisations: contract, labour hire and permanent placement, and the engagement process. No client names or metrics.
+- [ ] **9. Contact form.** Working form with spam protection, configured via environment variables. Document setup in the README.
+
+## Phase 3 — Polish
+- [ ] **10. SEO.** Unique titles and meta descriptions, Open Graph images, sitemap, robots.txt, LocalBusiness structured data (Canberra).
+- [ ] **11. Accessibility pass.** Fix everything below AA; add skip link; test with keyboard only.
+- [ ] **12. Motion pass.** Refine reveal animations and marquee; ensure `prefers-reduced-motion` disables them.
+- [ ] **13. Editorial audit.** Read every page and list any claim that can't be verified, in the PR, for Luke to approve or remove.
+
+## Backlog
+_Agent: add discovered work here rather than doing it unasked._
