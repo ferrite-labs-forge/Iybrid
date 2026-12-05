@@ -17,11 +17,15 @@ export const site = {
     'A people-first ICT recruitment and labour hire company built on more than 17 years of industry experience.',
 };
 
-/** Main navigation, in v3 order. The contact link is rendered separately as the CTA. */
+/**
+ * Main navigation. v3 order, with Employers and Candidates added (tasks 7 and 8). Cyber Security was
+ * dropped from the menu to make room; it and the other five specialisms are linked from Services.
+ * The contact link is rendered separately as the CTA.
+ */
 export const mainNav: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services.html' },
-  { label: 'Cyber Security', href: '/cyber-security.html' },
+  { label: 'Employers', href: '/employers.html' },
   { label: 'Candidates', href: '/candidates.html' },
   { label: 'About', href: '/about.html' },
   { label: 'Support', href: '/support.html' },
@@ -41,6 +45,7 @@ export const footerServices: NavLink[] = [
 
 export const footerCompany: NavLink[] = [
   { label: 'About', href: '/about.html' },
+  { label: 'Employers', href: '/employers.html' },
   { label: 'Candidates', href: '/candidates.html' },
   { label: 'Values', href: '/about.html#values' },
   { label: 'Support', href: '/support.html' },

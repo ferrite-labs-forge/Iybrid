@@ -12,7 +12,7 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 ## Phase 2 — Content
 - [x] **6. Specialism pages.** Create pages for Cloud IaaS/PaaS, Cloud SaaS, Desktop Modernisation, Managed Services and Infrastructure Engineering, using cyber-security as the template. Copy must follow the editorial rules; mark any sentence needing Luke's input with `<!-- LUKE: -->`.
 - [x] **7. Candidates page.** A page for ICT professionals looking for contract or permanent roles: how Iybrid works with candidates, security clearance guidance in general terms, and a contact path.
-- [ ] **8. Employers page.** How Iybrid works with organisations: contract, labour hire and permanent placement, and the engagement process. No client names or metrics.
+- [x] **8. Employers page.** How Iybrid works with organisations: contract, labour hire and permanent placement, and the engagement process. No client names or metrics.
 - [ ] **9. Contact form.** Working form with spam protection, configured via environment variables. Document setup in the README.
 
 ## Phase 3 — Polish
