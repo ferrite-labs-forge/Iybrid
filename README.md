@@ -27,7 +27,9 @@ Built with [Astro](https://astro.build) as a static site with plain CSS. See `CL
 | `src/components/` | `Nav`, `Footer`, `CtaBand`, `Icon` |
 | `src/data/site.ts` | Navigation links and published contact details |
 | `src/pages/` | One file per page |
-| `public/brand/` | Logo PNGs (never redraw or recolour) |
+| `public/brand/` | Logo PNGs (never redraw or recolour). `iybrid-logo.png` and `iybrid-mark.png` are from Luke's source files; `iybrid-logo-white.png` is the white logo from v3, used on dark backgrounds until an official white version exists |
+| `public/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Made from `iybrid-mark.png`, padded to a square without stretching |
+| `Iybrid logo (Source files)/` | Luke's original logo source files |
 | `legacy/` | The original v3 site, reference only |
 
 Pages build to flat files (`about.html`, not `about/index.html`) so the v3 URLs keep working on the cPanel host.
