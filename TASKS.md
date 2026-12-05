@@ -4,7 +4,7 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 
 ## Phase 1 — Foundation
 - [x] **1. Import and preserve v3.** Move the existing v3 site (6 pages + Python build scripts) into `/legacy/` unchanged. Add a README noting it is reference-only.
-- [ ] **2. Scaffold Astro.** Create the Astro project, design tokens (colours, type scale, spacing, radii, glass effect) extracted from v3, and shared layout with nav, footer and CTA band matching v3.
+- [x] **2. Scaffold Astro.** Create the Astro project, design tokens (colours, type scale, spacing, radii, glass effect) extracted from v3, and shared layout with nav, footer and CTA band matching v3.
 - [ ] **3. Migrate pages.** Rebuild index, about, services, cyber-security, contact and support in Astro so they visually match v3. Move inline base64 logos to `/public/brand/` files.
 - [ ] **4. CI checks.** GitHub Actions workflow on every PR: build, link check, Lighthouse CI against the definition-of-done thresholds.
 - [ ] **5. Deploy pipeline.** GitHub Actions workflow: on merge to `main`, build and upload `dist/` to VentraIP `public_html` over FTPS using SamKirkland/FTP-Deploy-Action. The deploy job must use the GitHub Environment `production` (which holds secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and requires Luke's approval). Set workflow `permissions: contents: read`, pin third-party actions to a full commit SHA, and never use `pull_request_target`. No delete/mirror mode. Add a manual `workflow_dispatch` trigger and a dry-run option. Document the setup in the README.
@@ -25,3 +25,6 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 _Agent: add discovered work here rather than doing it unasked._
 - [ ] **Add the v3 Python build scripts.** `_shared.py` and `build_*.py` weren't in the repo when task 1 moved v3 into `legacy/v3/`. Add them there if they still exist.
 - [ ] **Check v3 "by-the-numbers" sections.** The v3 home and about pages have "by-the-numbers" sections. During task 3, carry over only facts Luke can verify (such as years of experience), or drop the section.
+- [ ] **Favicon.** There is no favicon (v3 had none either), so browsers log a 404 for `/favicon.ico`. Needs a favicon file from Luke, since the logo can't be redrawn.
+- [ ] **Standard (dark-on-light) logo.** Only the white-on-transparent logo was embedded in v3; it is now `public/brand/iybrid-logo-white.png`. Add the standard version to `public/brand/` when available.
+- [ ] **Footer details.** v3 had a placeholder phone number, `#` links for LinkedIn, X, Privacy and Terms, and a newsletter form that didn't send anything. These were left out of the Astro footer. Add them back once the real URLs, number and documents exist.

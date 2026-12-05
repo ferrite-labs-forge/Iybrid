@@ -1,0 +1,271 @@
+---
+import Icon from './Icon.astro';
+import { mainNav, contactLink } from '../data/site';
+
+interface Props {
+  /** Path of the current page, used to mark the active link. */
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const normalise = (p: string) => p.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+const isActive = (href: string) => normalise(href) === normalise(currentPath);
+---
+
+<div class="nav-wrap on-dark" data-nav>
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="nav-logo">
+      <img src="/brand/iybrid-logo-white.png" alt="Iybrid home" width="52" height="26" />
+    </a>
+
+    <ul class="nav-links">
+      {
+        mainNav.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={contactLink.href} class="nav-cta" aria-current={isActive(contactLink.href) ? 'page' : undefined}>
+          Let's talk <Icon name="arrow-up-right" size={15} />
+        </a>
+      </li>
+    </ul>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-nav-toggle
+    >
+      <span class="visually-hidden" data-nav-toggle-label>Open menu</span>
+      <Icon name="menu-2" size={24} class="icon-open" />
+      <Icon name="x" size={24} class="icon-close" />
+    </button>
+  </nav>
+</div>
+
+<div class="mobile-menu on-dark" id="mobile-menu" data-mobile-menu hidden>
+  <nav aria-label="Mobile">
+    <ul>
+      {
+        [...mainNav, contactLink].map((link) => (
+          <li>
+            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-nav-toggle-label]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  if (wrap) {
+    const onScroll = () => wrap.classList.toggle('scrolled', window.scrollY > 30);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  if (toggle && menu && label) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close menu' : 'Open menu';
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 881px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .nav-wrap {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    padding: var(--space-4) var(--gutter);
+    transition:
+      padding var(--duration-slow) var(--ease),
+      background-color var(--duration-slow) var(--ease);
+  }
+
+  .nav-wrap.scrolled {
+    padding: var(--space-2) var(--gutter);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    background: var(--glass-bg-nav-scrolled);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .nav {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-6);
+    background: var(--glass-bg-nav);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-pill);
+    transition:
+      padding var(--duration-slow) var(--ease),
+      background-color var(--duration-slow) var(--ease),
+      border-color var(--duration-slow) var(--ease);
+  }
+
+  .nav-wrap.scrolled .nav {
+    background: transparent;
+    border-color: transparent;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .nav-logo img {
+    height: 26px;
+    width: auto;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: var(--space-1);
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-on-dark-soft);
+    font-size: 0.84375rem;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    transition:
+      color var(--duration) var(--ease),
+      background-color var(--duration) var(--ease),
+      transform var(--duration) var(--ease);
+  }
+
+  .nav-links a:hover {
+    color: var(--color-on-dark);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-links a[aria-current='page'] {
+    background: var(--color-cyan-wash);
+    color: var(--color-cyan-bright);
+  }
+
+  .nav-links .nav-cta {
+    background: var(--color-cyan);
+    color: var(--color-ink);
+    font-weight: 550;
+    padding: 0.55rem 1.1rem;
+  }
+
+  .nav-links .nav-cta:hover,
+  .nav-links .nav-cta[aria-current='page'] {
+    background: var(--color-cyan-bright);
+    color: var(--color-ink);
+    transform: translateY(-1px);
+  }
+
+  .nav-toggle {
+    display: none;
+    color: var(--color-on-dark);
+    padding: var(--space-1);
+    border-radius: var(--radius);
+  }
+
+  .nav-toggle :global(.icon-close),
+  .nav-toggle[aria-expanded='true'] :global(.icon-open) {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] :global(.icon-close) {
+    display: block;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(10, 14, 26, 0.98);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    padding: var(--space-24) var(--gutter) var(--gutter);
+    overflow-y: auto;
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu a {
+    display: block;
+    color: var(--color-on-dark);
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line-dark);
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-menu li:last-child a {
+    border-bottom: none;
+    color: var(--color-cyan-bright);
+  }
+
+  .mobile-menu a[aria-current='page'] {
+    color: var(--color-cyan-bright);
+  }
+
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 880px) {
+    .nav-links {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: block;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .nav-wrap,
+    .nav-wrap.scrolled {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>
