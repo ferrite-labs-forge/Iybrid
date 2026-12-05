@@ -9,6 +9,7 @@ export interface NavLink {
 
 export const site = {
   name: 'Iybrid',
+  legalName: 'Iybrid Pty Ltd',
   url: 'https://iybrid.com.au',
   email: 'hello@iybrid.com.au',
   location: 'Canberra, ACT',
