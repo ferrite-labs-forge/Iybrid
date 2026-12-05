@@ -1,0 +1,32 @@
+---
+/**
+ * Scrolling strip of specialisms (v3 .marquee). The list is rendered twice so the loop is seamless;
+ * the copy is hidden from screen readers. Without motion it becomes a static, wrapped list.
+ */
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface Props {
+  label: string;
+  items: { icon: IconName; text: string }[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<div class="marquee on-dark">
+  <div class="marquee-track">
+    {
+      [false, true].map((copy) => (
+        <ul class="marquee-list" aria-label={copy ? undefined : label} aria-hidden={copy ? 'true' : undefined}>
+          {items.map((item) => (
+            <li class="marquee-item">
+              <Icon name={item.icon} size={16} />
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>

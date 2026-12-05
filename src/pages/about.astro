@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../data/icons';
+
+const values: { icon: IconName; title: string; body: string }[] = [
+  {
+    icon: 'heart-handshake',
+    title: 'Trust & Transparency',
+    body: "We communicate openly and honestly at every stage. You'll always know where things stand, what to expect, and how we're working for you.",
+  },
+  {
+    icon: 'star',
+    title: 'Quality First',
+    body: "Every candidate we put forward has been personally assessed for skill, experience and cultural fit. We'd rather present one right person than five wrong ones.",
+  },
+  {
+    icon: 'users',
+    title: 'People-First Always',
+    body: 'Behind every job description is a human being. We take the time to understand what matters to both sides of every placement.',
+  },
+  {
+    icon: 'trophy',
+    title: 'Long-term Thinking',
+    body: "We're not chasing a quick commission. We build relationships that outlast individual placements, because long-term partnerships create long-term value.",
+  },
+  {
+    icon: 'bulb',
+    title: 'Industry Expertise',
+    body: 'We speak ICT fluently. That means better briefings and smarter candidate identification, even for the most specialist roles.',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Accountability',
+    body: "If a placement isn't working, we own it and we fix it. Our commitment doesn't end at the contract signature; it's an ongoing responsibility.",
+  },
+];
+---
+
+<BaseLayout
+  title="About | Iybrid"
+  description="Iybrid is a people-first ICT recruitment and labour hire company in Canberra, founded on 17 years of industry experience. Our story, values and how we work."
+>
+  <PageHero
+    badge="About Iybrid"
+    crumbs={[{ label: 'About' }]}
+    intro="Iybrid is a people-first ICT recruitment and labour hire company founded on 17 years of industry experience. We specialise in connecting businesses with skilled ICT professionals."
+  >
+    <Fragment slot="title">More than recruitment.<br />It's <span class="gradient-accent">partnership</span>.</Fragment>
+    <Fragment slot="actions">
+      <a href="/contact.html" class="btn btn-primary">Work with us <Icon name="arrow-right" size={16} /></a>
+      <a href="#values" class="btn btn-ghost">Our values</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">Our story</p>
+          <h2 class="section-title">Driven by values,<br /><span class="serif-accent">defined</span> by excellence.</h2>
+        </div>
+      </div>
+      <div class="editorial reveal">
+        <p class="editorial-pull">Recruitment should be about genuine relationships, not transactions.</p>
+        <div class="editorial-body">
+          <p>
+            Iybrid was founded on a simple but powerful belief:
+            <strong>that recruitment should be about people, not paperwork.</strong> With 17 years of ICT industry
+            experience behind us, we set out to build a different kind of staffing company, one where culture,
+            capability and long-term fit always come first.
+          </p>
+          <p>
+            Whether you're a business seeking skilled ICT talent or a professional looking for a rewarding next step,
+            we're committed to creating placements that endure, built on trust, transparency and a genuine
+            understanding of what matters to you.
+          </p>
+          <p>
+            Our approach is intentionally personal. We take the time to understand the context behind every role, the
+            culture behind every team, and the ambitions behind every candidate.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark on-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">By the numbers</p>
+          <h2 class="section-title">Iybrid<br /><span class="serif-accent">by</span> the numbers.</h2>
+        </div>
+      </div>
+      <dl class="stats-grid stats-two reveal-stagger">
+        <div class="stat">
+          <dt class="stat-label">Years of ICT industry experience informing every placement</dt>
+          <dd class="stat-num">17<span class="accent">+</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Specialist technology areas we recruit for</dt>
+          <dd class="stat-num">6</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-cream" id="values">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">Our values</p>
+        <h2 class="section-title">What we<br /><span class="serif-accent">stand</span> for.</h2>
+        <p class="section-intro">
+          Our values aren't words on a wall. They guide every decision, every placement, and every relationship we
+          build.
+        </p>
+      </div>
+      <ul class="cap-grid reveal-stagger" role="list">
+        {
+          values.map((v, i) => (
+            <li class="cap-card">
+              <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="cap-icon">
+                <Icon name={v.icon} size={22} />
+              </div>
+              <h3>{v.title}</h3>
+              <p>{v.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">How we work</p>
+          <h2 class="section-title">A different kind of<br /><span class="serif-accent">recruitment</span> partner.</h2>
+          <p class="section-intro">
+            Our process is built around relationships, not transactions. Here's what that looks like in practice.
+          </p>
+        </div>
+      </div>
+      <ol class="principles is-light reveal-stagger" role="list">
+        <li class="principle">
+          <p class="principle-num">01 / Discover</p>
+          <h3>We listen first</h3>
+          <p>
+            Every engagement starts with understanding context: your team, your culture, your goals. Better briefings
+            produce better placements.
+          </p>
+        </li>
+        <li class="principle">
+          <p class="principle-num">02 / Match</p>
+          <h3>We curate carefully</h3>
+          <p>
+            We don't flood your inbox. Every candidate has been personally vetted for skills, experience and cultural
+            alignment before they reach you.
+          </p>
+        </li>
+        <li class="principle">
+          <p class="principle-num">03 / Support</p>
+          <h3>We stay close</h3>
+          <p>
+            Our relationship doesn't end at placement. We check in, troubleshoot, and stand behind our work for the full
+            duration of every engagement.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stats-two {
+    --stat-cols: 2;
+    max-width: 640px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+</style>

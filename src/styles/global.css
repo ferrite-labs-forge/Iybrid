@@ -1,8 +1,9 @@
 /*
  * Global base styles and shared primitives (buttons, sections, eyebrows, reveal).
- * Page-specific components are added in task 3.
+ * Shared page building blocks (cards, sections, forms) live in sections.css.
  */
 @import './tokens.css';
+@import './sections.css';
 
 *,
 *::before,
@@ -217,6 +218,62 @@ svg {
   border-color: var(--color-ink);
 }
 
+/* ---------- Hero badge (pill above page titles) ---------- */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-cyan-wash);
+  border: 1px solid var(--color-cyan-border);
+  color: var(--color-cyan-bright);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-8);
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--color-cyan);
+  border-radius: 50%;
+}
+
+.motion-ok .hero-badge::before {
+  animation: badge-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* Gradient serif accent used in page and hero titles */
+.gradient-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05em;
+  letter-spacing: -0.02em;
+  background: var(--gradient-accent-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Small right padding stops the italic overhang being clipped by background-clip. */
+  padding-right: 0.08em;
+}
+
 /* ---------- Glass card ---------- */
 .glass {
   background: var(--glass-bg-dark);
@@ -240,6 +297,26 @@ svg {
   opacity: 1;
   transform: none;
 }
+
+/* Children fade in one after another */
+.motion-ok .reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.motion-ok .reveal-stagger.in > * {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-ok .reveal-stagger.in > :nth-child(2) { transition-delay: 0.05s; }
+.motion-ok .reveal-stagger.in > :nth-child(3) { transition-delay: 0.1s; }
+.motion-ok .reveal-stagger.in > :nth-child(4) { transition-delay: 0.15s; }
+.motion-ok .reveal-stagger.in > :nth-child(5) { transition-delay: 0.2s; }
+.motion-ok .reveal-stagger.in > :nth-child(6) { transition-delay: 0.25s; }
 
 @media (prefers-reduced-motion: reduce) {
   html {

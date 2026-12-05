@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureTiles from '../components/FeatureTiles.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../data/icons';
+
+const disciplines: { icon: IconName; title: string; body: string; tags: string[] }[] = [
+  {
+    icon: 'shield-check',
+    title: 'Security Operations',
+    body: 'SOC analysts and engineers for threat monitoring, incident response and SIEM management across your environment.',
+    tags: ['SOC', 'SIEM', 'IR'],
+  },
+  {
+    icon: 'search',
+    title: 'Penetration Testing',
+    body: 'Ethical hackers and penetration testers who identify vulnerabilities before malicious actors can exploit them.',
+    tags: ['Pen Test', 'Red Team', 'OWASP'],
+  },
+  {
+    icon: 'file-certificate',
+    title: 'Compliance & GRC',
+    body: 'Governance, risk and compliance specialists across the ASD Essential Eight, ISO 27001, NIST and Australian Government frameworks.',
+    tags: ['Essential Eight', 'ISO 27001', 'NIST'],
+  },
+  {
+    icon: 'lock',
+    title: 'Identity & Access',
+    body: 'IAM professionals implementing and managing identity solutions, including Entra ID, MFA and privileged access.',
+    tags: ['Entra ID', 'PAM', 'MFA'],
+  },
+  {
+    icon: 'cloud-lock',
+    title: 'Cloud Security',
+    body: 'Professionals securing your cloud environment, from architecture design through to ongoing monitoring and remediation.',
+    tags: ['Azure Sec', 'CASB', 'CSPM'],
+  },
+  {
+    icon: 'spy',
+    title: 'Threat Intelligence',
+    body: 'Analysts who gather, analyse and act on threat intelligence to keep your defences ahead of emerging risks.',
+    tags: ['CTI', 'Hunt', 'Dark Web'],
+  },
+];
+---
+
+<BaseLayout
+  title="Cyber Security recruitment | Iybrid"
+  description="Cyber security personnel for Australian organisations: security operations, penetration testing, compliance and GRC, identity, cloud security and threat intelligence."
+>
+  <PageHero
+    badge="Cyber Security"
+    crumbs={[{ label: 'Services', href: '/services.html' }, { label: 'Cyber Security' }]}
+    intro="Iybrid provides tailored cyber security personnel to protect your organisation's critical assets. From vulnerability assessments to compliance support, we help you find the people to keep your security posture strong."
+  >
+    <Fragment slot="title">Protect your<br />organisation with<br /><span class="gradient-accent">expert</span> talent.</Fragment>
+    <Fragment slot="actions">
+      <a href="/contact.html" class="btn btn-primary">Find security talent <Icon name="arrow-right" size={16} /></a>
+      <a href="/services.html" class="btn btn-ghost back-link"><Icon name="arrow-left" size={16} /> All services</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">What we cover</p>
+          <h2 class="section-title">Security specialists<br />across <span class="serif-accent">every</span> discipline.</h2>
+          <p class="section-intro">
+            We connect you with cyber security professionals across every discipline, from frontline analysts to
+            strategic advisors.
+          </p>
+        </div>
+      </div>
+      <ul class="cap-grid reveal-stagger" role="list">
+        {
+          disciplines.map((d, i) => (
+            <li class="cap-card">
+              <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="cap-icon"><Icon name={d.icon} size={22} /></div>
+              <h3>{d.title}</h3>
+              <p>{d.body}</p>
+              <ul class="cap-tags" aria-label="Examples">{d.tags.map((t) => <li class="cap-tag">{t}</li>)}</ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-dark on-dark">
+    <div class="container">
+      <div class="split-layout reveal">
+        <div class="split-content">
+          <p class="eyebrow">Why this matters</p>
+          <h2 class="section-title">Cyber threats don't wait.<br /><span class="serif-accent">Neither</span> should you.</h2>
+          <p>
+            Ransomware, phishing, supply chain attacks and insider threats keep changing, and Australian organisations
+            need people who can keep up.
+          </p>
+          <p>
+            Having the right security talent in place is business-critical. Iybrid connects you with professionals who
+            understand the Australian threat landscape and can hit the ground running.
+          </p>
+          <a href="/contact.html" class="btn btn-primary">Talk to us about security talent <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <FeatureTiles
+          tiles={[
+            { icon: 'users', title: 'Personal vetting', text: 'Every candidate is personally assessed before you meet them' },
+            { icon: 'certificate', title: 'Credentials checked', text: 'Certifications and experience checked as part of every placement' },
+            { icon: 'building', title: 'Public and private sector', text: 'Roles across government and private enterprise' },
+            { icon: 'map-pin', title: 'Canberra based', text: 'Local knowledge of the Canberra ICT market' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .back-link :global(svg) {
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .back-link:hover :global(svg) {
+    transform: translateX(-3px);
+  }
+</style>
