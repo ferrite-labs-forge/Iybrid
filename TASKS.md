@@ -3,7 +3,7 @@
 Work top to bottom. One task per pull request. Tick the box in the same PR.
 
 ## Phase 1 — Foundation
-- [ ] **1. Import and preserve v3.** Move the existing v3 site (6 pages + Python build scripts) into `/legacy/` unchanged. Add a README noting it is reference-only.
+- [x] **1. Import and preserve v3.** Move the existing v3 site (6 pages + Python build scripts) into `/legacy/` unchanged. Add a README noting it is reference-only.
 - [ ] **2. Scaffold Astro.** Create the Astro project, design tokens (colours, type scale, spacing, radii, glass effect) extracted from v3, and shared layout with nav, footer and CTA band matching v3.
 - [ ] **3. Migrate pages.** Rebuild index, about, services, cyber-security, contact and support in Astro so they visually match v3. Move inline base64 logos to `/public/brand/` files.
 - [ ] **4. CI checks.** GitHub Actions workflow on every PR: build, link check, Lighthouse CI against the definition-of-done thresholds.
@@ -23,3 +23,5 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 
 ## Backlog
 _Agent: add discovered work here rather than doing it unasked._
+- [ ] **Add the v3 Python build scripts.** `_shared.py` and `build_*.py` weren't in the repo when task 1 moved v3 into `legacy/v3/`. Add them there if they still exist.
+- [ ] **Check v3 "by-the-numbers" sections.** The v3 home and about pages have "by-the-numbers" sections. During task 3, carry over only facts Luke can verify (such as years of experience), or drop the section.
