@@ -22,6 +22,7 @@ export const mainNav: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services.html' },
   { label: 'Cyber Security', href: '/cyber-security.html' },
+  { label: 'Candidates', href: '/candidates.html' },
   { label: 'About', href: '/about.html' },
   { label: 'Support', href: '/support.html' },
 ];
@@ -40,6 +41,7 @@ export const footerServices: NavLink[] = [
 
 export const footerCompany: NavLink[] = [
   { label: 'About', href: '/about.html' },
+  { label: 'Candidates', href: '/candidates.html' },
   { label: 'Values', href: '/about.html#values' },
   { label: 'Support', href: '/support.html' },
   { label: 'Contact', href: '/contact.html' },

@@ -1,0 +1,358 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { specialisms } from '../data/specialisms';
+import type { IconName } from '../data/icons';
+
+const steps: { label: string; title: string; body: string }[] = [
+  {
+    label: '01 / Conversation',
+    title: 'We get to know you',
+    body: 'We start with a conversation about your skills, experience and what you want next: the kind of work, the type of team and how you like to work.',
+  },
+  {
+    label: '02 / Match',
+    title: 'We look for the right fit',
+    body: "We only put you forward for roles that match what you've told us, and we always ask before sharing your details with an employer.",
+  },
+  {
+    label: '03 / Prepare',
+    title: 'We help you prepare',
+    body: 'Before you meet an employer, we share what we know about the role, the team and the process so you can go in with confidence.',
+  },
+  {
+    label: '04 / Support',
+    title: 'We stay in touch',
+    body: "Once you've started, we check in to see how things are going, and we're here to talk about what comes next.",
+  },
+];
+
+const engagements: { icon: IconName; title: string; body: string; points: string[] }[] = [
+  {
+    icon: 'clock',
+    title: 'Contract and labour hire',
+    body: 'Fixed-term work on a project or to fill a gap in a team, engaged through Iybrid.',
+    points: ['Defined start and end dates, often with extensions', 'A good way to build experience across different organisations', 'We stay your point of contact throughout the contract'],
+  },
+  {
+    icon: 'building',
+    title: 'Permanent roles',
+    body: 'Ongoing positions where you join the employer directly.',
+    points: ['Longer-term career growth with one organisation', 'We help you understand the team and culture before you commit', 'We support you through offer and onboarding'],
+  },
+];
+
+const clearanceLevels: { name: string; text: string }[] = [
+  { name: 'Baseline', text: 'Access to information classified up to PROTECTED.' },
+  { name: 'Negative Vetting 1', text: 'Access up to SECRET.' },
+  { name: 'Negative Vetting 2', text: 'Access up to TOP SECRET.' },
+  { name: 'Positive Vetting', text: 'Access up to TOP SECRET, including some caveated information.' },
+];
+
+const candidateMailto = `mailto:${site.email}?subject=${encodeURIComponent('Candidate enquiry')}`;
+---
+
+<BaseLayout
+  title="For ICT candidates | Iybrid"
+  description="Looking for a contract or permanent ICT role in Canberra? How Iybrid works with candidates, general guidance on Australian Government security clearances, and how to get in touch."
+>
+  <PageHero
+    badge="For candidates"
+    crumbs={[{ label: 'Candidates' }]}
+    intro="Whether you're after your next contract or a permanent role, we take the time to understand what you're looking for and put you forward only for roles that fit."
+  >
+    <Fragment slot="title">Your next ICT role,<br />found <span class="gradient-accent">together</span>.</Fragment>
+    <Fragment slot="actions">
+      <a href="#get-in-touch" class="btn btn-primary">Get in touch <Icon name="arrow-right" size={16} /></a>
+      <a href="#clearances" class="btn btn-ghost">Security clearances</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">How we work with you</p>
+          <h2 class="section-title">A recruiter who<br /><span class="serif-accent">listens</span> first.</h2>
+          <p class="section-intro">
+            Behind every application is a person with their own goals. Here's what you can expect when you work with
+            us.
+          </p>
+        </div>
+      </div>
+      <ol class="principles is-light steps-four reveal-stagger" role="list">
+        {
+          steps.map((s) => (
+            <li class="principle">
+              <p class="principle-num">{s.label}</p>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">Types of work</p>
+        <h2 class="section-title">Contract or<br /><span class="serif-accent">permanent</span>.</h2>
+        <p class="section-intro">
+          We work with ICT professionals looking for both. If you're not sure which suits you, we're happy to talk it
+          through.
+        </p>
+      </div>
+      <ul class="engagement-grid reveal-stagger" role="list">
+        {
+          engagements.map((e) => (
+            <li class="cap-card">
+              <div class="cap-icon"><Icon name={e.icon} size={22} /></div>
+              <h3>{e.title}</h3>
+              <p>{e.body}</p>
+              <ul class="tick-list">
+                {e.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="specialism-line reveal">
+        We recruit across six ICT specialisms:{' '}
+        {specialisms.map((s, i) => (
+          <>
+            <a href={s.href}>{s.name}</a>{i < specialisms.length - 2 ? ', ' : i === specialisms.length - 2 ? ' and ' : '.'}
+          </>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-dark on-dark" id="clearances">
+    <div class="container">
+      <div class="split-layout reveal">
+        <div class="split-content">
+          <p class="eyebrow">Security clearances</p>
+          <h2 class="section-title">Clearances,<br /><span class="serif-accent">explained</span>.</h2>
+          <p>
+            Many Canberra ICT roles, especially in government, need an Australian Government security clearance. Here
+            is a general overview. It isn't official advice, and the rules can change.
+          </p>
+          <ul class="clearance-notes">
+            <li>
+              <strong>You can't apply for a clearance yourself.</strong> A clearance has to be sponsored by an
+              organisation that needs you to hold one for a role.
+            </li>
+            <li>
+              <strong>Australian citizenship is normally required.</strong> Exceptions are rare and decided case by
+              case.
+            </li>
+            <li>
+              <strong>Be open and accurate.</strong> The vetting process looks at your background and history.
+              Being complete and honest on your forms matters more than having a perfect record.
+            </li>
+            <li>
+              <strong>Tell us what you hold.</strong> If you have a clearance, let us know its level and whether it's
+              current. Never send us clearance paperwork or anything classified.
+            </li>
+          </ul>
+          <p>
+            Most clearances are processed by the{' '}
+            <a href="https://www.agsva.gov.au/" class="text-link" rel="noopener">Australian Government Security Vetting
+            Agency (AGSVA)</a>{', '}which publishes official guidance for applicants.
+          </p>
+        </div>
+        <div class="clearance-panel">
+          <p class="clearance-panel-title">The main clearance levels</p>
+          <dl class="clearance-levels">
+            {
+              clearanceLevels.map((c) => (
+                <div class="clearance-level">
+                  <dt>{c.name}</dt>
+                  <dd>{c.text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="clearance-source">Source: AGSVA security clearance definitions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light" id="get-in-touch">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's talk about<br />what's <span class="serif-accent">next</span>.</h2>
+        <p class="section-intro">
+          Tell us a little about yourself and the kind of role you're after. You're welcome to attach your CV to an
+          email.
+        </p>
+      </div>
+      <div class="contact-actions reveal">
+        <a href={candidateMailto} class="btn btn-dark"><Icon name="mail" size={16} /> Email {site.email}</a>
+        <a href="/contact.html" class="btn btn-outline">Use the contact form <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .steps-four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (max-width: 1100px) {
+    .steps-four {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .steps-four {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    list-style: none;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .engagement-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tick-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .tick-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .tick-list li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.55em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-cyan);
+  }
+
+  .specialism-line {
+    text-align: center;
+    max-width: 760px;
+    margin: var(--space-12) auto 0;
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .specialism-line a,
+  .text-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .specialism-line a {
+    color: var(--color-ink);
+  }
+
+  .text-link {
+    color: var(--color-cyan-bright);
+  }
+
+  .clearance-notes {
+    list-style: none;
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+  }
+
+  .clearance-notes li {
+    color: var(--color-on-dark-muted);
+    line-height: var(--leading-relaxed);
+    padding-left: var(--space-4);
+    border-left: 2px solid rgba(0, 196, 204, 0.4);
+  }
+
+  .clearance-notes strong {
+    color: var(--color-on-dark);
+    font-weight: 600;
+  }
+
+  .clearance-panel {
+    align-self: center;
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .clearance-panel-title,
+  .clearance-source {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-on-dark-faint);
+  }
+
+  .clearance-source {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    margin-top: var(--space-6);
+  }
+
+  .clearance-levels {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .clearance-level {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .clearance-level dt {
+    font-weight: 600;
+    color: var(--color-on-dark);
+  }
+
+  .clearance-level dd {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-on-dark-muted);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+</style>
