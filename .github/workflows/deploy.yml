@@ -44,6 +44,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Form provider address for the contact and support forms. A repository
+          # variable, not a secret: it appears in the page HTML anyway. If unset,
+          # the forms open the visitor's email app. See README → "Contact form".
+          PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site

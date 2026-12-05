@@ -65,6 +65,27 @@ The upload job only runs for `main`, uses the GitHub Environment `production`, a
 
 Never put the FTP details in the code, a commit, an issue or a PR: this repository is public.
 
+## Contact form
+
+The contact and support forms send messages through a form provider, so the site stays static and holds no secrets. It's set up for [Formspree](https://formspree.io); any service that accepts a normal form post and replies with JSON (such as Basin or Getform) also works.
+
+**Until the provider is set up, the forms open the visitor's email app** with their message filled in, so nothing is lost.
+
+### Spam protection
+- A hidden "honeypot" field (`_gotcha`) that people never see. Bots fill it in, and the site and Formspree both discard those messages.
+- Messages sent within 3 seconds of the page opening are refused (people can't fill the form in that fast).
+- Formspree's own spam filtering.
+
+No captcha, so no third-party script slows the page. If spam gets through, Formspree can add hCaptcha or reCAPTCHA later.
+
+### One-off setup (repo owner)
+1. Create a free Formspree account using the inbox that should receive messages, then **New form**. Copy the form's endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
+2. In Formspree's form settings, check that spam filtering is on and the honeypot is enabled.
+3. GitHub repo → Settings → Secrets and variables → Actions → **Variables** tab → **New repository variable**: name `CONTACT_FORM_ENDPOINT`, value the endpoint from step 1. It's a variable rather than a secret because the address appears in the page anyway.
+4. The next deploy builds the forms with it. Send a test message from the live contact page, and confirm it with Formspree the first time (it sends a confirmation email).
+
+To try it locally, copy `.env.example` to `.env` and set `PUBLIC_CONTACT_FORM_ENDPOINT`. The address must start with `https://`, or the forms fall back to the email app.
+
 ## Structure
 
 | Path | What it is |
@@ -72,7 +93,7 @@ Never put the FTP details in the code, a commit, an issue or a PR: this reposito
 | `src/styles/tokens.css` | Design tokens: colours, type scale, spacing, radii, glass effect, motion |
 | `src/styles/global.css` | Base styles and shared primitives (buttons, eyebrow labels, glass card, reveal) |
 | `src/layouts/BaseLayout.astro` | Page shell: head, fonts, skip link, nav, CTA band, footer, reveal script |
-| `src/components/` | `Nav`, `Footer`, `CtaBand`, `Icon` |
+| `src/components/` | `Nav`, `Footer`, `CtaBand`, `Icon`, `SpecialismPage` (layout for the six specialism pages), `SiteForm` (contact and support forms) |
 | `src/data/site.ts` | Navigation links and published contact details |
 | `src/pages/` | One file per page |
 | `public/brand/` | Logo PNGs (never redraw or recolour). `iybrid-logo.png` and `iybrid-mark.png` are from Luke's source files; `iybrid-logo-white.png` is the white logo from v3, used on dark backgrounds until an official white version exists |
