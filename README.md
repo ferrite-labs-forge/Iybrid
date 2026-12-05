@@ -16,6 +16,20 @@ Built with [Astro](https://astro.build) as a static site with plain CSS. See `CL
 | `npm run dev` | Start the dev server at http://localhost:4321 |
 | `npm run build` | Type-check (`astro check`) and build the static site to `dist/` |
 | `npm run preview` | Serve the built `dist/` locally |
+| `npm run check:links` | Check every internal link, image, font and `#anchor` in the built `dist/` (run `npm run build` first) |
+| `npm run check:lighthouse` | Run Lighthouse three times on every built page and fail if Performance < 90, Accessibility < 95 or SEO < 95 (run `npm run build` first; needs Chrome, or set `CHROME_PATH`) |
+
+## Checks on pull requests
+
+`.github/workflows/ci.yml` runs on every pull request (and can be started by hand from the Actions tab). It has three checks, which show up at the bottom of the PR:
+
+| Check | Fails when |
+|---|---|
+| Build (no warnings) | `npm run build` fails, or the type-check or build prints any warning |
+| Link check | Any internal link, image, font or `#anchor` is broken (`linkinator.config.json`). Links to other websites are not checked |
+| Lighthouse | Any page scores below the thresholds in `lighthouserc.json` (median of three runs). Full reports are attached to the run as `lighthouse-reports` |
+
+The workflow only reads the repository: it uses no secrets and deploys nothing. Third-party actions are pinned to a full commit SHA.
 
 ## Structure
 
