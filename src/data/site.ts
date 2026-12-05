@@ -31,11 +31,11 @@ export const contactLink: NavLink = { label: 'Contact', href: '/contact.html' };
 export const footerServices: NavLink[] = [
   { label: 'All services', href: '/services.html' },
   { label: 'Cyber Security', href: '/cyber-security.html' },
-  { label: 'Cloud IaaS/PaaS', href: '/services.html#cloud' },
-  { label: 'Cloud SaaS', href: '/services.html#saas' },
-  { label: 'Desktop Modernisation', href: '/services.html#desktop' },
-  { label: 'Managed Services', href: '/services.html#managed' },
-  { label: 'Infrastructure Engineering', href: '/services.html#infra' },
+  { label: 'Cloud IaaS/PaaS', href: '/cloud-iaas-paas.html' },
+  { label: 'Cloud SaaS', href: '/cloud-saas.html' },
+  { label: 'Desktop Modernisation', href: '/desktop-modernisation.html' },
+  { label: 'Managed Services', href: '/managed-services.html' },
+  { label: 'Infrastructure Engineering', href: '/infrastructure-engineering.html' },
 ];
 
 export const footerCompany: NavLink[] = [

@@ -10,7 +10,7 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 - [x] **5. Deploy pipeline.** GitHub Actions workflow: on merge to `main`, build and upload `dist/` to VentraIP `public_html` over FTPS using SamKirkland/FTP-Deploy-Action. The deploy job must use the GitHub Environment `production` (which holds secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and requires Luke's approval). Set workflow `permissions: contents: read`, pin third-party actions to a full commit SHA, and never use `pull_request_target`. No delete/mirror mode. Add a manual `workflow_dispatch` trigger and a dry-run option. Document the setup in the README.
 
 ## Phase 2 — Content
-- [ ] **6. Specialism pages.** Create pages for Cloud IaaS/PaaS, Cloud SaaS, Desktop Modernisation, Managed Services and Infrastructure Engineering, using cyber-security as the template. Copy must follow the editorial rules; mark any sentence needing Luke's input with `<!-- LUKE: -->`.
+- [x] **6. Specialism pages.** Create pages for Cloud IaaS/PaaS, Cloud SaaS, Desktop Modernisation, Managed Services and Infrastructure Engineering, using cyber-security as the template. Copy must follow the editorial rules; mark any sentence needing Luke's input with `<!-- LUKE: -->`.
 - [ ] **7. Candidates page.** A page for ICT professionals looking for contract or permanent roles: how Iybrid works with candidates, security clearance guidance in general terms, and a contact path.
 - [ ] **8. Employers page.** How Iybrid works with organisations: contract, labour hire and permanent placement, and the engagement process. No client names or metrics.
 - [ ] **9. Contact form.** Working form with spam protection, configured via environment variables. Document setup in the README.

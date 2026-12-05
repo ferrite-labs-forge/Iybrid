@@ -1,0 +1,67 @@
+---
+import SpecialismPage from '../components/SpecialismPage.astro';
+import type { Discipline } from '../components/SpecialismPage.astro';
+import { howWeWorkTiles } from '../data/specialisms';
+
+const disciplines: Discipline[] = [
+  {
+    icon: 'headset',
+    title: 'Service Desk',
+    body: 'L1, L2 and L3 support professionals for on-site, remote or hybrid delivery.',
+    tags: ['L1/L2/L3', 'ITSM', 'ServiceNow'],
+  },
+  {
+    icon: 'package',
+    title: 'Application Delivery',
+    body: 'Specialists in deploying and managing applications across virtualised and cloud-native environments.',
+    tags: ['Citrix', 'AVD', 'App-V'],
+  },
+  {
+    icon: 'activity',
+    title: 'Monitoring & Operations',
+    body: 'NOC and operations professionals who keep your environment healthy, secure and performing.',
+    tags: ['NOC', 'Alerting', 'Automation'],
+  },
+  {
+    icon: 'settings',
+    title: 'Service Management',
+    body: 'Service delivery and ITIL practitioners who manage incidents, problems, changes and service levels.',
+    tags: ['ITIL', 'Change', 'SLAs'],
+  },
+  {
+    icon: 'server',
+    title: 'Systems Administration',
+    body: 'Administrators who look after Windows, Linux and virtualisation platforms day to day.',
+    tags: ['Windows', 'Linux', 'VMware'],
+  },
+  {
+    icon: 'users',
+    title: 'Team Leads & Delivery Managers',
+    body: 'Leaders who run support and operations teams and keep delivery on track.',
+    tags: ['Leadership', 'Delivery', 'Reporting'],
+  },
+];
+---
+
+<SpecialismPage
+  title="Managed Services recruitment | Iybrid"
+  description="Managed services professionals for Australian organisations: service desk, application delivery, monitoring and operations, service management and systems administration."
+  name="Managed Services"
+  intro="Iybrid connects organisations with people who specialise in application delivery and service operations across diverse environments, matched to your organisation's needs."
+  heroCta="Find operations talent"
+  disciplinesIntro="Running IT well every day takes a range of skills. We find people for the front line, the back end and the teams that lead them."
+  disciplines={disciplines}
+  whyEyebrow="How we work"
+  whyBody={[
+    'Operations and support teams are the part of IT most people see. The right people make a service feel reliable; the wrong fit is noticed quickly.',
+    'We take the time to understand your service, your users and your team culture, then look for people who will fit in and do the job well.',
+  ]}
+  whyCta="Talk to us about operations talent"
+  tiles={howWeWorkTiles}
+>
+  <!-- LUKE: Service Management, Systems Administration and Team Leads & Delivery Managers cards are new. Confirm Iybrid recruits for these roles. -->
+  <!-- LUKE: The four 'How we work' tiles are shared by the five newer specialism pages (src/data/specialisms.ts). Check 'Contract, labour hire and permanent placements' matches what Iybrid offers. -->
+  <Fragment slot="title">Reliable services,<br /><span class="gradient-accent">dependable</span> people.</Fragment>
+  <Fragment slot="disciplines-title">Operations specialists<br />at <span class="serif-accent">every</span> level.</Fragment>
+  <Fragment slot="why-title">Service your<br />users <span class="serif-accent">notice</span>.</Fragment>
+</SpecialismPage>
