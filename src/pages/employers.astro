@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { specialisms } from '../data/specialisms';
+import type { IconName } from '../data/icons';
+
+const engagements: { icon: IconName; title: string; body: string; points: string[] }[] = [
+  {
+    icon: 'clock',
+    title: 'Contract',
+    body: 'Specialists engaged for a defined project or period, when you need particular skills for a set time.',
+    points: ['Set start and end dates, with the option to extend', 'Suits projects, programs and peak workloads', 'Bring in specialist skills without adding permanent headcount'],
+  },
+  {
+    icon: 'users',
+    title: 'Labour hire',
+    body: 'Skilled people who work in your team while Iybrid looks after their employment.',
+    points: ['Iybrid handles pay, superannuation and insurance', 'Scale your team up or down as work changes', 'One point of contact for each placement'],
+  },
+  {
+    icon: 'building',
+    title: 'Permanent placement',
+    body: 'We find and introduce people who join your organisation directly as ongoing employees.',
+    points: ['For roles at the core of your team', 'Assessed for skills, experience and fit with your culture', 'Support through offer and onboarding'],
+  },
+];
+
+const steps: { label: string; title: string; body: string }[] = [
+  {
+    label: '01 / Brief',
+    title: 'We learn about the role',
+    body: 'We talk with you about the work, the team, the skills that matter and any clearance or security requirements.',
+  },
+  {
+    label: '02 / Search',
+    title: 'We find and assess people',
+    body: 'We look for people with the right skills and experience, and talk with each of them before they reach you.',
+  },
+  {
+    label: '03 / Shortlist',
+    title: 'You meet a focused shortlist',
+    body: "We put forward a small number of people who fit the brief, with our notes on each, and arrange interviews around your schedule.",
+  },
+  {
+    label: '04 / Start',
+    title: 'We handle the details',
+    body: 'We manage offers, references and paperwork so your new team member can start smoothly.',
+  },
+  {
+    label: '05 / Support',
+    title: 'We stay in touch',
+    body: "After the start date we check in with you and the person we placed, and deal with any issues early.",
+  },
+];
+
+const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Employer enquiry')}`;
+---
+
+<BaseLayout
+  title="For employers | Iybrid"
+  description="ICT contract, labour hire and permanent recruitment for Australian organisations. How Iybrid works with employers, from the first brief to ongoing support."
+>
+  <PageHero
+    badge="For employers"
+    crumbs={[{ label: 'Employers' }]}
+    intro="Whether you need a specialist for a project, extra hands for your team or a permanent hire, we take the time to understand the role and find people who fit."
+  >
+    <Fragment slot="title">The right ICT people,<br />the <span class="gradient-accent">right</span> way.</Fragment>
+    <Fragment slot="actions">
+      <a href="#get-in-touch" class="btn btn-primary">Discuss a role <Icon name="arrow-right" size={16} /></a>
+      <a href="#process" class="btn btn-ghost">How it works</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">Ways to engage</p>
+          <h2 class="section-title">Three ways<br />to <span class="serif-accent">work</span> with us.</h2>
+          <p class="section-intro">
+            Every organisation's needs are different. We'll help you choose the arrangement that suits the role, your
+            budget and your timeline.
+          </p>
+        </div>
+      </div>
+      <ul class="cap-grid reveal-stagger" role="list">
+        {
+          engagements.map((e, i) => (
+            <li class="cap-card">
+              <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="cap-icon"><Icon name={e.icon} size={22} /></div>
+              <h3>{e.title}</h3>
+              <p>{e.body}</p>
+              <ul class="tick-list">
+                {e.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* LUKE: Labour hire says "Iybrid handles pay, superannuation and insurance". Please confirm that's how Iybrid runs labour hire. */}
+  {/* LUKE: The process steps mention reference checks and post-start check-ins. Remove any step Iybrid doesn't do. */}
+
+  <section class="section section-dark on-dark" id="process">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">The engagement process</p>
+          <h2 class="section-title">From brief<br />to <span class="serif-accent">first</span> day.</h2>
+          <p class="section-intro">
+            A clear process, with one point of contact from the first conversation onwards.
+          </p>
+        </div>
+      </div>
+      <ol class="principles steps-five reveal-stagger" role="list">
+        {
+          steps.map((s) => (
+            <li class="principle">
+              <p class="principle-num">{s.label}</p>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">Our specialisms</p>
+        <h2 class="section-title">Focused on<br /><span class="serif-accent">ICT</span>.</h2>
+        <p class="section-intro">
+          We recruit only in ICT, across six specialisms. Find out more about the roles we cover in each.
+        </p>
+      </div>
+      <ul class="specialism-links reveal-stagger" role="list">
+        {
+          specialisms.map((s) => (
+            <li>
+              <a href={s.href} class="specialism-link">
+                <span class="cap-icon"><Icon name={s.icon} size={20} /></span>
+                <span>{s.name}</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-light" id="get-in-touch">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Tell us about<br />the <span class="serif-accent">role</span>.</h2>
+        <p class="section-intro">
+          A short conversation is the best place to start. Tell us what you need and we'll talk through the options.
+        </p>
+      </div>
+      <div class="contact-actions reveal">
+        <a href={employerMailto} class="btn btn-dark"><Icon name="mail" size={16} /> Email {site.email}</a>
+        <a href="/contact.html" class="btn btn-outline">Use the contact form <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tick-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .tick-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .tick-list li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.55em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-cyan);
+  }
+
+  .steps-five {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .steps-five .principle {
+    padding: var(--space-8);
+  }
+
+  @media (max-width: 1200px) {
+    .steps-five {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .steps-five {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .specialism-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    list-style: none;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 880px) {
+    .specialism-links {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .specialism-links {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .specialism-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    border: 1px solid var(--color-surface-3);
+    font-weight: 500;
+    color: var(--color-ink);
+    transition:
+      border-color var(--duration) var(--ease),
+      transform var(--duration) var(--ease);
+  }
+
+  .specialism-link > span:nth-child(2) {
+    flex: 1;
+  }
+
+  .specialism-link .cap-icon {
+    margin: 0;
+    width: 40px;
+    height: 40px;
+  }
+
+  .specialism-link:hover {
+    border-color: var(--color-cyan-border);
+    transform: translateY(-2px);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+</style>
