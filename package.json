@@ -8,8 +8,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check --minimumFailingSeverity warning && astro build",
     "preview": "astro preview",
+    "check:links": "linkinator dist",
+    "check:lighthouse": "lhci autorun",
     "astro": "astro"
   },
   "dependencies": {
@@ -20,6 +22,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.16.1",
+    "linkinator": "^8.1.0",
     "typescript": "^6.0.3"
   }
 }
