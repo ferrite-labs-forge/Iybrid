@@ -1,0 +1,94 @@
+---
+/**
+ * Job scam warning for candidates, shown on the candidates and support pages.
+ * Only lists things Iybrid has agreed it will never do. Keep it short and practical.
+ */
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  /** Heading level, so the notice fits the page outline. */
+  level?: 'h2' | 'h3';
+}
+
+const { level = 'h2' } = Astro.props;
+const Heading = level;
+const domain = site.email.split('@')[1];
+---
+
+<aside class="scam-notice" id="job-scams" aria-labelledby="job-scams-title">
+  <span class="scam-notice-icon"><Icon name="shield-check" size={22} /></span>
+  <div>
+    <Heading class="scam-notice-title" id="job-scams-title">Staying safe from job scams</Heading>
+    <p>
+      Fake job offers that use real recruiters' names are common in Australia. Here's how to tell that a message
+      really comes from us.
+    </p>
+    <ul>
+      <li>We never ask you to pay anything to apply for a role or to get a job.</li>
+      <li>Our emails only come from addresses ending in <strong>@{domain}</strong>.</li>
+      <li>We won't ask for your bank details or tax file number until you've accepted a role.</li>
+    </ul>
+    <p>
+      Not sure about a message? Email us at <a href={`mailto:${site.email}`}>{site.email}</a> to
+      check, and see{' '}
+      <a href="https://www.scamwatch.gov.au/types-of-scams/jobs-and-employment-scams" rel="noopener">Scamwatch</a>{' '}
+      for how to spot and report job scams.
+    </p>
+  </div>
+</aside>
+
+<style>
+  .scam-notice {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    max-width: 760px;
+    margin: var(--space-6) auto 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    border: 1px solid var(--color-cyan-border);
+  }
+
+  .scam-notice-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-cyan-wash);
+    color: var(--color-cyan-deep);
+  }
+
+  .scam-notice-title {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.4;
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+  }
+
+  .scam-notice p,
+  .scam-notice li {
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .scam-notice ul {
+    margin: var(--space-3) 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .scam-notice a {
+    color: var(--color-cyan-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+</style>

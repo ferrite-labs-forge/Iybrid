@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import SiteForm from '../components/SiteForm.astro';
+import ScamNotice from '../components/ScamNotice.astro';
 import { site } from '../data/site';
 
 const faqs = [
@@ -21,6 +22,10 @@ const faqs = [
   {
     q: "I'm a candidate. How do I register my interest?",
     a: 'Our candidates page explains how we work with you and how to get in touch. We\'ll start with a conversation about your goals.',
+  },
+  {
+    q: 'How can I tell a message is really from Iybrid?',
+    a: "Our emails only come from addresses ending in @iybrid.com.au, and we never ask you to pay to apply for a role. If you're unsure about a message, email us to check. There's more on spotting job scams further down this page.",
   },
   {
     q: 'What sectors do you work across?',
@@ -128,11 +133,19 @@ const requestTypes = [
           </SiteForm>
         </div>
       </div>
+
+      <div class="support-scam reveal">
+        <ScamNotice />
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .support-scam {
+    margin-top: var(--space-16);
+  }
+
   .support-section {
     padding-top: var(--space-16);
   }
