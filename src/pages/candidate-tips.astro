@@ -1,0 +1,285 @@
+---
+/**
+ * Practical CV and interview tips for ICT candidates.
+ * General guidance only: no claims about results, no statistics.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+
+interface Tip {
+  title: string;
+  body: string;
+}
+
+const cvTips: Tip[] = [
+  {
+    title: 'Start with a short summary',
+    body: 'Two or three lines on who you are, the work you do and what you want next. Change it to suit each role you apply for.',
+  },
+  {
+    title: 'Lead with recent, relevant work',
+    body: 'List roles newest first. Give more detail to the last few years and to anything that matches the role. Older or unrelated jobs can be a single line.',
+  },
+  {
+    title: 'Show outcomes, not just duties',
+    body: 'Instead of "responsible for patching", say what changed because of your work: the environment you moved, the problem you fixed, the project you delivered. Use numbers only where they are accurate.',
+  },
+  {
+    title: 'Name the technology',
+    body: 'Be specific about the platforms, tools and versions you have used, and how recently. "Microsoft Intune, 2023 to now" tells an employer more than "endpoint management".',
+  },
+  {
+    title: 'List certifications with dates',
+    body: 'Include the full name of each certification and when you earned it or last renewed it. Leave out ones that have lapsed unless they are still relevant.',
+  },
+  {
+    title: 'Mention your clearance level',
+    body: "If you hold a clearance, state the level and whether it's current. Never include clearance paperwork, reference numbers or anything classified.",
+  },
+  {
+    title: 'Leave out personal details',
+    body: "You don't need your date of birth, marital status, a photo or your full home address. Your name, phone, email and suburb are enough.",
+  },
+  {
+    title: 'Keep it clean and easy to scan',
+    body: 'Clear headings, short bullet points and a plain layout. Avoid tables, columns and text in headers, which some systems can\'t read. Check spelling twice.',
+  },
+];
+
+const interviewTips: Tip[] = [
+  {
+    title: 'Research the organisation',
+    body: 'Read what the organisation does, recent news or projects, and the role description. Think about how your experience fits what they need.',
+  },
+  {
+    title: 'Prepare real examples',
+    body: 'Have a few stories ready about work you are proud of. A simple structure helps: the situation, what you were asked to do, what you did, and how it turned out. This is often called the STAR method.',
+  },
+  {
+    title: 'Be honest in technical questions',
+    body: "If you don't know something, say so, then explain how you would find out or work it through. Talking through your thinking often matters as much as the answer.",
+  },
+  {
+    title: 'Know your own CV',
+    body: 'Be ready to talk about anything on it in detail, especially the projects and tools you list. If it is on your CV, expect a question about it.',
+  },
+  {
+    title: 'Get video calls right',
+    body: 'Test your camera, microphone and the meeting link beforehand. Find a quiet spot with a plain background and good light, and close other apps.',
+  },
+  {
+    title: 'Ask your own questions',
+    body: 'Prepare two or three questions about the team, the work and how success is measured. It shows interest, and helps you decide if the role suits you.',
+  },
+];
+
+const contractQuestions: string[] = [
+  'When does it start, how long does it run, and is there a chance of extension?',
+  'Is it a contract, labour hire or permanent role, and who would employ me?',
+  'What clearance is needed, and will the organisation sponsor one if I don\'t hold it?',
+  'Where is the work done, and how much is on site or remote?',
+  'What is the rate or salary, and does it include superannuation?',
+  'Who would I report to, and what does the team look like?',
+];
+---
+
+<BaseLayout
+  title="CV and interview tips for ICT candidates | Iybrid"
+  description="Practical CV and interview tips for ICT professionals, plus the questions worth asking before you accept a contract or permanent role."
+>
+  <PageHero
+    badge="Candidate tips"
+    crumbs={[{ label: 'Candidates', href: '/candidates.html' }, { label: 'Tips' }]}
+    intro="Plain, practical advice on putting your CV together, preparing for interviews and choosing the right role. General guidance, not a formula."
+  >
+    <Fragment slot="title">CV and interview<br /><span class="gradient-accent">tips</span>.</Fragment>
+    <Fragment slot="actions">
+      <a href="#cv" class="btn btn-primary">CV tips <Icon name="arrow-right" size={16} /></a>
+      <a href="#interviews" class="btn btn-ghost">Interview tips</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section-light" id="cv">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">Your CV</p>
+          <h2 class="section-title">A CV that<br /><span class="serif-accent">works</span> for ICT.</h2>
+          <p class="section-intro">
+            An employer may read many CVs for one role. Make it easy for them to see what you have done
+            and how it fits the role.
+          </p>
+        </div>
+      </div>
+      <ol class="tip-grid reveal-stagger" role="list">
+        {
+          cvTips.map((t, i) => (
+            <li class="tip-card">
+              <span class="tip-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{t.title}</h3>
+              <p>{t.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="tip-note reveal">
+        <p class="tip-note-title">Applying for a government role?</p>
+        <p>
+          Read the application instructions closely. Many Australian Government roles ask for a short statement
+          against the selection criteria as well as a CV, and some set a word or page limit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream" id="interviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">Interviews</p>
+          <h2 class="section-title">Walk in<br /><span class="serif-accent">prepared</span>.</h2>
+          <p class="section-intro">
+            Good preparation makes an interview feel more like a conversation. When we put you forward for a role,
+            we'll share what we know about the team and the process.
+          </p>
+        </div>
+      </div>
+      <ol class="tip-grid tip-grid-three reveal-stagger" role="list">
+        {
+          interviewTips.map((t, i) => (
+            <li class="tip-card">
+              <span class="tip-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{t.title}</h3>
+              <p>{t.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-dark on-dark" id="questions">
+    <div class="container">
+      <div class="split-layout reveal">
+        <div class="split-content">
+          <p class="eyebrow">Before you say yes</p>
+          <h2 class="section-title">Questions worth<br /><span class="serif-accent">asking</span>.</h2>
+          <p>
+            Whether it's a contract or a permanent role, make sure you understand the details before you accept. If
+            you're working with us, ask us any of these at any time.
+          </p>
+          <a href="/candidates.html#get-in-touch" class="btn btn-primary">Register your interest <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <ul class="question-list" role="list">
+          {contractQuestions.map((q) => <li>{q}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  .tip-grid-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 1100px) {
+    .tip-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tip-grid,
+    .tip-grid-three {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tip-card {
+    position: relative;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    border: 1px solid var(--color-surface-3);
+  }
+
+  .tip-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: var(--color-cyan-deep);
+    margin-bottom: var(--space-3);
+  }
+
+  .tip-card h3 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .tip-card p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .tip-note {
+    max-width: 760px;
+    margin: var(--space-10) auto 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--color-cyan-wash);
+    border: 1px solid var(--color-cyan-border);
+  }
+
+  .tip-note-title {
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+  }
+
+  .tip-note p:not(.tip-note-title) {
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .question-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .question-list li {
+    position: relative;
+    padding: var(--space-4) var(--space-5) var(--space-4) var(--space-10);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line-dark);
+    color: var(--color-on-dark-soft);
+    line-height: var(--leading-relaxed);
+  }
+
+  .question-list li::before {
+    content: '?';
+    position: absolute;
+    left: var(--space-4);
+    top: var(--space-4);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--color-cyan-bright);
+  }
+</style>

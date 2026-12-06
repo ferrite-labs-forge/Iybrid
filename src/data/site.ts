@@ -47,6 +47,7 @@ export const footerCompany: NavLink[] = [
   { label: 'About', href: '/about.html' },
   { label: 'Employers', href: '/employers.html' },
   { label: 'Candidates', href: '/candidates.html' },
+  { label: 'Candidate tips', href: '/candidate-tips.html' },
   { label: 'Values', href: '/about.html#values' },
   { label: 'Support', href: '/support.html' },
   { label: 'Contact', href: '/contact.html' },
