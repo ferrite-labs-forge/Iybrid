@@ -34,6 +34,7 @@ const pages = [
   { slug: 'contact', eyebrow: 'Contact', title: 'We’d love to get *to* know you.' },
   { slug: 'support', eyebrow: 'Support', title: 'We’re here when you *need* us.' },
   { slug: 'privacy', eyebrow: 'Privacy', title: 'Your *privacy*.' },
+  { slug: 'candidate-tips', eyebrow: 'Candidate tips', title: 'CV and interview *tips*.' },
 ];
 
 const fonts = `
@@ -46,17 +47,17 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = (p) => `<!doctype html><html><head><style>${fonts}
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; font-family: Inter; color: #fff;
-    background: radial-gradient(ellipse at 25% 35%, rgba(0,196,204,.16) 0%, transparent 50%),
-                radial-gradient(ellipse at 85% 85%, rgba(10,35,80,.6) 0%, transparent 60%), #0a0e1a; }
+    background: radial-gradient(ellipse at 25% 35%, rgba(37,170,225,.16) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 85%, rgba(31,58,112,.6) 0%, transparent 60%), #12234a; }
   .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 80px 80px;
     -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%); }
   .wrap { position: relative; height: 100%; padding: 72px 88px; display: flex; flex-direction: column; justify-content: space-between; }
   .logo { height: 72px; width: auto; align-self: flex-start; }
-  .eyebrow { font-family: 'JetBrains Mono'; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: #00ddd8; margin-bottom: 28px; }
+  .eyebrow { font-family: 'JetBrains Mono'; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: #4bbbe9; margin-bottom: 28px; }
   h1 { font-size: 76px; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; max-width: 980px; }
   em { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; letter-spacing: -0.01em;
-    background: linear-gradient(135deg, #00ddd8 0%, #7dd4dc 100%); -webkit-background-clip: text; color: transparent; padding-right: .06em; }
+    background: linear-gradient(135deg, #4bbbe9 0%, #8fd2f0 100%); -webkit-background-clip: text; color: transparent; padding-right: .06em; }
   .foot { font-size: 22px; color: rgba(255,255,255,.65); }
 </style></head><body><div class="grid"></div><div class="wrap">
   <img class="logo" src="${logo}" alt="">
