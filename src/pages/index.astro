@@ -490,6 +490,8 @@ const business = {
     }
   }
 
+  /* Below 980px the hero is one column. The floating layout only works beside the text, so from
+     here down the cards sit in a tidy row (tablets) or a single stack (phones), never overlapping. */
   @media (max-width: 980px) {
     .hero-inner {
       grid-template-columns: 1fr;
@@ -497,23 +499,36 @@ const business = {
     }
 
     .hero-visual {
-      height: 400px;
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
     }
 
-    .hv-card-1 {
-      width: 230px;
+    .hv-card {
+      position: relative;
+      inset: auto;
+      width: auto;
     }
 
-    .hv-card-2 {
-      width: 200px;
+    .hv-orb-1 {
+      top: -20%;
+      right: 20%;
     }
 
-    .hv-card-3 {
-      width: 220px;
+    .hv-orb-2 {
+      bottom: -20%;
     }
 
     .scroll-hint {
       display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero-visual {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
     }
   }
 
@@ -524,27 +539,6 @@ const business = {
 
     .hero-meta {
       margin-top: var(--space-12);
-    }
-
-    /* Stack the cards on phones so they don't overlap the text or each other. */
-    .hero-visual {
-      height: auto;
-      display: grid;
-      gap: var(--space-3);
-    }
-
-    .hv-card {
-      position: relative;
-      inset: auto;
-      width: auto !important;
-    }
-
-    .hv-card-2 {
-      margin-left: var(--space-8);
-    }
-
-    .hv-card-3 {
-      margin-right: var(--space-8);
     }
   }
 </style>
