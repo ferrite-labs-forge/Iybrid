@@ -1,0 +1,81 @@
+---
+/**
+ * "Page not found" page. The host only shows it once public_html/.htaccess has
+ * "ErrorDocument 404 /404.html" (README → "Page not found"). All links are root-relative so
+ * the page works at any address. Left out of the sitemap.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../data/icons';
+
+const links: { icon: IconName; title: string; body: string; href: string; cta: string }[] = [
+  {
+    icon: 'apps',
+    title: 'Services',
+    body: 'The six ICT specialisms we recruit for, from cyber security to infrastructure engineering.',
+    href: '/services.html',
+    cta: 'See services',
+  },
+  {
+    icon: 'building',
+    title: 'Employers',
+    body: 'Contract, labour hire and permanent placement, and how we work with you from brief to start.',
+    href: '/employers.html',
+    cta: 'For employers',
+  },
+  {
+    icon: 'heart-handshake',
+    title: 'Candidates',
+    body: 'How we work with ICT professionals, security clearances, and how to register your interest.',
+    href: '/candidates.html',
+    cta: 'For candidates',
+  },
+];
+---
+
+<BaseLayout
+  title="Page not found | Iybrid"
+  description="Sorry, we couldn't find that page. Try the Iybrid home page, our services, or get in touch."
+  showCta={false}
+>
+  <PageHero
+    badge="Error 404"
+    crumbs={[{ label: 'Page not found' }]}
+    intro="The page you're looking for may have moved, or the link may be out of date. These pages might help."
+  >
+    <Fragment slot="title">Page not <span class="gradient-accent">found</span>.</Fragment>
+    <Fragment slot="actions">
+      <a href="/" class="btn btn-primary">Go to the home page <Icon name="arrow-right" size={16} /></a>
+      <a href="/contact.html" class="btn btn-ghost">Contact us</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section-light notfound-section">
+    <div class="container">
+      <h2 class="visually-hidden">Popular pages</h2>
+      <ul class="cap-grid" role="list">
+        {
+          links.map((l) => (
+            <li class="cap-card">
+              <div class="cap-icon"><Icon name={l.icon} size={22} /></div>
+              <h3>{l.title}</h3>
+              <p>{l.body}</p>
+              <a href={l.href} class="btn btn-outline">{l.cta} <Icon name="arrow-right" size={16} /></a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound-section {
+    padding-top: var(--space-16);
+  }
+
+  .notfound-section .btn {
+    margin-top: var(--space-2);
+  }
+</style>
