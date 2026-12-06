@@ -55,13 +55,16 @@ const {
   whyCta,
   tiles,
 } = Astro.props;
+
+// Opens the contact form with this specialism already chosen, e.g. ?interest=cyber-security.
+const contactHref = `/contact.html?interest=${Astro.url.pathname.replace(/^\//, '').replace(/\.html$/, '')}`;
 ---
 
 <BaseLayout title={title} description={description}>
   <PageHero badge={name} crumbs={[{ label: 'Services', href: '/services.html' }, { label: name }]} intro={intro}>
     <Fragment slot="title"><slot name="title" /></Fragment>
     <Fragment slot="actions">
-      <a href="/contact.html" class="btn btn-primary">{heroCta} <Icon name="arrow-right" size={16} /></a>
+      <a href={contactHref} class="btn btn-primary">{heroCta} <Icon name="arrow-right" size={16} /></a>
       <a href="/services.html" class="btn btn-ghost back-link"><Icon name="arrow-left" size={16} /> All services</a>
     </Fragment>
   </PageHero>
@@ -98,7 +101,7 @@ const {
           <p class="eyebrow">{whyEyebrow}</p>
           <h2 class="section-title"><slot name="why-title" /></h2>
           {whyBody.map((p) => <p>{p}</p>)}
-          <a href="/contact.html" class="btn btn-primary">{whyCta} <Icon name="arrow-right" size={16} /></a>
+          <a href={contactHref} class="btn btn-primary">{whyCta} <Icon name="arrow-right" size={16} /></a>
         </div>
         <FeatureTiles tiles={tiles} />
       </div>

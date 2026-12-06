@@ -15,15 +15,20 @@ const steps: { label: string; title: string; body: string }[] = [
   {
     label: '02 / Match',
     title: 'We look for the right fit',
-    body: "We only put you forward for roles that match what you've told us, and we always ask before sharing your details with an employer.",
+    body: "When a role matches what you've told us, we explain it to you first. Your CV goes to the employer only once you've said yes to that role.",
   },
   {
-    label: '03 / Prepare',
+    label: '03 / Interview',
     title: 'We help you prepare',
-    body: 'Before you meet an employer, we share what we know about the role, the team and the process so you can go in with confidence.',
+    body: 'Before you meet an employer, we share what we know about the role, the team and the process. Afterwards, we pass on their feedback, whatever the outcome.',
   },
   {
-    label: '04 / Support',
+    label: '04 / Offer',
+    title: 'We guide you through the offer',
+    body: 'If an employer wants to go ahead, we talk you through the offer, handle reference checks with your permission and help with the paperwork.',
+  },
+  {
+    label: '05 / Support',
     title: 'We stay in touch',
     body: "Once you've started, we check in to see how things are going, and we're here to talk about what comes next.",
   },
@@ -82,7 +87,7 @@ const candidateMailto = `mailto:${site.email}?subject=${encodeURIComponent('Cand
           </p>
         </div>
       </div>
-      <ol class="principles is-light steps-four reveal-stagger" role="list">
+      <ol class="principles is-light steps-five reveal-stagger" role="list">
         {
           steps.map((s) => (
             <li class="principle">
@@ -93,6 +98,16 @@ const candidateMailto = `mailto:${site.email}?subject=${encodeURIComponent('Cand
           ))
         }
       </ol>
+      <div class="cv-promise reveal">
+        <span class="cv-promise-icon"><Icon name="shield-lock" size={22} /></span>
+        <div>
+          <p class="cv-promise-title">Our promise about your CV</p>
+          <p>
+            We never send your CV or details to an employer without your OK for that specific role. Read our{' '}
+            <a href="/privacy.html" class="text-link">privacy page</a> for how we look after your information.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -195,27 +210,65 @@ const candidateMailto = `mailto:${site.email}?subject=${encodeURIComponent('Cand
       </div>
       <div class="contact-actions reveal">
         <a href={candidateMailto} class="btn btn-dark"><Icon name="mail" size={16} /> Email {site.email}</a>
-        <a href="/contact.html" class="btn btn-outline">Use the contact form <Icon name="arrow-right" size={16} /></a>
+        <a href="/contact.html?interest=candidate" class="btn btn-outline">Use the contact form <Icon name="arrow-right" size={16} /></a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .steps-four {
-    grid-template-columns: repeat(4, 1fr);
+  .steps-five {
+    grid-template-columns: repeat(5, 1fr);
   }
 
-  @media (max-width: 1100px) {
-    .steps-four {
+  .steps-five .principle {
+    padding: var(--space-8);
+  }
+
+  @media (max-width: 1200px) {
+    .steps-five {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 600px) {
-    .steps-four {
+    .steps-five {
       grid-template-columns: 1fr;
     }
+  }
+
+  .cv-promise {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    max-width: 760px;
+    margin: var(--space-10) auto 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--color-cyan-wash);
+    border: 1px solid var(--color-cyan-border);
+  }
+
+  .cv-promise-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-cyan-deep);
+  }
+
+  .cv-promise-title {
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+  }
+
+  .cv-promise p:not(.cv-promise-title) {
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
   }
 
   .engagement-grid {

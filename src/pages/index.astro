@@ -44,13 +44,18 @@ const business = {
           <span class="line"><span class="gradient-accent">talent</span> partner.</span>
         </h1>
         <p class="hero-sub">
-          Iybrid connects Australian businesses with skilled ICT professionals. Built on 17 years of industry
-          experience and guided by people-first values.
+          Iybrid connects Australian businesses with skilled ICT professionals. Built on more than 17 years of
+          industry experience and guided by people-first values.
         </p>
         <div class="hero-actions">
           <a href="/contact.html" class="btn btn-primary">Book a consultation <Icon name="arrow-right" size={16} /></a>
           <a href="/services.html" class="btn btn-ghost">Explore services</a>
         </div>
+        <ul class="hero-facts" role="list">
+          <li>Australian owned and operated</li>
+          <li>Canberra based</li>
+          <li>ICT only</li>
+        </ul>
         <dl class="hero-meta">
           <div class="meta-item">
             <dt class="meta-label">Years industry<br />experience</dt>
@@ -69,19 +74,19 @@ const business = {
         <div class="hv-card hv-card-1 glass">
           <div class="hv-card-icon"><Icon name="shield-lock" /></div>
           <p class="hv-card-title">Cyber Security</p>
-          <p class="hv-card-text">Tailored personnel protecting critical assets across federal and enterprise environments.</p>
-          <span class="hv-card-tag">ASD ESSENTIAL 8</span>
+          <p class="hv-card-text">Tailored personnel to protect your organisation's critical assets.</p>
+          <span class="hv-card-tag">ESSENTIAL EIGHT</span>
         </div>
         <div class="hv-card hv-card-2 glass">
           <div class="hv-card-icon"><Icon name="cloud" /></div>
           <p class="hv-card-title">Cloud Engineering</p>
-          <p class="hv-card-text">Azure, AWS and hybrid engineers, vetted and ready to deliver.</p>
+          <p class="hv-card-text">Azure, AWS and hybrid engineers, ready to deliver.</p>
           <span class="hv-card-tag">AZURE · AWS</span>
         </div>
         <div class="hv-card hv-card-3 glass">
           <div class="hv-card-icon"><Icon name="users" /></div>
           <p class="hv-card-title">People-first matching</p>
-          <p class="hv-card-text">We don't flood your inbox. Every candidate is personally assessed.</p>
+          <p class="hv-card-text">We don't flood your inbox. We talk with every candidate first.</p>
           <span class="hv-card-tag">QUALITY · CULTURE</span>
         </div>
       </div>
@@ -96,9 +101,9 @@ const business = {
       <div class="section-header reveal">
         <div class="section-header-left">
           <p class="eyebrow">Our capabilities</p>
-          <h2 class="section-title">Expert ICT talent,<br /><span class="serif-accent">exactly</span> when you need it.</h2>
+          <h2 class="section-title">Skilled ICT talent,<br /><span class="serif-accent">when</span> you need it.</h2>
           <p class="section-intro">
-            We connect you with proven professionals across every layer of your technology environment, from
+            We connect you with experienced professionals across every layer of your technology environment, from
             frontline security analysts to senior infrastructure engineers.
           </p>
         </div>
@@ -139,13 +144,13 @@ const business = {
         <div class="editorial-body">
           <p>
             Iybrid was founded on a simple but powerful belief:
-            <strong>recruitment should be about genuine relationships, not transactions.</strong> With 17 years of ICT
-            industry experience behind us, we built a different kind of staffing company, one where people always come
+            <strong>recruitment should be about genuine relationships, not transactions.</strong> With more than 17 years
+            of ICT industry experience behind us, we built a different kind of staffing company, one where people always come
             first.
           </p>
           <p>
             Our personalised approach is about finding the right match for every role, prioritising quality, cultural
-            fit and long-term satisfaction. Whether you're a buyer seeking top talent or a professional looking for a
+            fit and long-term satisfaction. Whether you're an organisation seeking skilled people or a professional looking for a
             rewarding opportunity, we're committed to creating placements that endure.
           </p>
           <p>
@@ -167,7 +172,7 @@ const business = {
           <p class="principle-num">02 / Quality</p>
           <h3>Precision over volume</h3>
           <p>
-            Every professional we put forward has been carefully assessed. We'd rather present one right person than
+            We talk with every professional before we put them forward. We'd rather present one right person than
             five wrong ones.
           </p>
         </li>
@@ -243,6 +248,33 @@ const business = {
     display: flex;
     gap: var(--space-3);
     flex-wrap: wrap;
+  }
+
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin-top: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-on-dark-soft);
+  }
+
+  .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .hero-facts li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-cyan-bright);
   }
 
   .hero-meta {

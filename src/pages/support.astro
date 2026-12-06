@@ -8,23 +8,23 @@ import { site } from '../data/site';
 const faqs = [
   {
     q: 'How does the placement process work?',
-    a: "Every engagement starts with a conversation. We take a detailed brief, then draw on our network and industry experience to find candidates who match your technical needs and team culture. We won't flood your inbox; we'd rather present the right person than a long shortlist.",
+    a: "Every engagement starts with a conversation. We take a detailed brief, then draw on our industry experience to find candidates who match your technical needs and team culture. We won't flood your inbox; we'd rather present the right person than a long shortlist.",
   },
   {
     q: 'Do you offer both contract and permanent placements?',
-    a: 'Yes. We specialise in labour hire and contract placements, and also support permanent recruitment across all of our specialisms.',
+    a: 'Yes. We offer contract, labour hire and permanent placements across all six of our specialisms. See the employers page for how each one works.',
   },
   {
     q: 'Do you work with security-cleared candidates?',
-    a: 'Yes. We have experience placing professionals who hold or are eligible for Australian Government security clearances at multiple levels.',
+    a: 'Yes. Many Canberra roles need a security clearance, and we work with candidates who hold one or are eligible for one.',
   },
   {
     q: "I'm a candidate. How do I register my interest?",
-    a: 'Use the support form and select "I\'m a candidate looking for work". We\'ll be in touch to have a conversation about your goals.',
+    a: 'Our candidates page explains how we work with you and how to get in touch. We\'ll start with a conversation about your goals.',
   },
   {
     q: 'What sectors do you work across?',
-    a: 'We support placements across Australian Government, the broader public sector and private enterprise, including regulated and security-sensitive environments.',
+    a: 'We recruit for ICT roles in government and private organisations, with a focus on Canberra.',
   },
 ];
 
@@ -40,7 +40,7 @@ const requestTypes = [
 
 <BaseLayout
   title="Support | Iybrid"
-  description="Support for Iybrid clients and candidates: how to reach us, business hours, answers to common questions and a support request form."
+  description="Support for Iybrid clients and candidates: how to reach us, answers to common questions and a support request form."
   showCta={false}
 >
   <PageHero
@@ -59,14 +59,14 @@ const requestTypes = [
         <li class="cap-card is-dark">
           <div class="cap-icon"><Icon name="mail" size={22} /></div>
           <h3>Email support</h3>
-          <p>Email us about anything to do with a placement or engagement and we'll respond within one business day.</p>
+          <p>Email us about anything to do with a placement or engagement and we'll respond as soon as we can, usually within a business day.</p>
           <a href={`mailto:${site.email}`} class="btn btn-cyan"><Icon name="mail" size={16} /> {site.email}</a>
         </li>
         <li class="cap-card">
-          <div class="cap-icon"><Icon name="clock" size={22} /></div>
-          <h3>Business hours</h3>
-          <p>Monday to Friday<br />8:30am to 5:30pm Canberra time<br />Closed on public holidays</p>
-          <span class="cap-card-link">Standard response: 1 business day</span>
+          <div class="cap-icon"><Icon name="heart-handshake" size={22} /></div>
+          <h3>Looking for work?</h3>
+          <p>Our candidates page explains how we work with ICT professionals, including security clearances.</p>
+          <a href="/candidates.html" class="btn btn-outline">For candidates <Icon name="arrow-right" size={16} /></a>
         </li>
         <li class="cap-card">
           <div class="cap-icon"><Icon name="users" size={22} /></div>

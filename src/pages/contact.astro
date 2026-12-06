@@ -5,15 +5,20 @@ import Icon from '../components/Icon.astro';
 import SiteForm from '../components/SiteForm.astro';
 import { site } from '../data/site';
 
-const interests = [
-  'Cyber Security',
-  'Cloud IaaS / PaaS',
-  'Cloud SaaS / Microsoft 365',
-  'Desktop Modernisation',
-  'Managed Services',
-  'Infrastructure Engineering',
-  "I'm a candidate looking for work",
-  'General enquiry',
+// Each option has a short key so other pages can link straight to a topic,
+// for example /contact.html?interest=labour-hire.
+const interests: { key: string; label: string }[] = [
+  { key: 'contract', label: 'Hiring: contract staff' },
+  { key: 'labour-hire', label: 'Hiring: labour hire' },
+  { key: 'permanent', label: 'Hiring: permanent placement' },
+  { key: 'cyber-security', label: 'Cyber Security' },
+  { key: 'cloud-iaas-paas', label: 'Cloud IaaS / PaaS' },
+  { key: 'cloud-saas', label: 'Cloud SaaS / Microsoft 365' },
+  { key: 'desktop-modernisation', label: 'Desktop Modernisation' },
+  { key: 'managed-services', label: 'Managed Services' },
+  { key: 'infrastructure-engineering', label: 'Infrastructure Engineering' },
+  { key: 'candidate', label: "I'm a candidate looking for work" },
+  { key: 'general', label: 'General enquiry' },
 ];
 ---
 
@@ -36,7 +41,7 @@ const interests = [
       <div class="contact-grid reveal">
         <div class="contact-info">
           <h2>Get in touch</h2>
-          <p>Ready to shake things up? Tell us about your needs and we'll get back to you within one business day.</p>
+          <p>Ready to shake things up? Tell us about your needs and we'll get back to you as soon as we can, usually within a business day.</p>
 
           <ul class="contact-cards" role="list">
             <li class="contact-card">
@@ -53,13 +58,6 @@ const interests = [
                 Canberra, Australian Capital Territory
               </div>
             </li>
-            <li class="contact-card">
-              <Icon name="clock" size={20} />
-              <div class="contact-card-content">
-                <strong>Business hours</strong>
-                Monday to Friday, 8:30am to 5:30pm Canberra time
-              </div>
-            </li>
           </ul>
 
           <div class="info-banner">
@@ -73,7 +71,7 @@ const interests = [
 
         <div class="form-wrap">
           <h2>Send us a message</h2>
-          <p>Fill in the form and we'll get back to you within one business day.</p>
+          <p>Fill in the form and we'll get back to you as soon as we can, usually within a business day.</p>
           <SiteForm subject="Website enquiry" submitLabel="Send message">
             <div class="form-row">
               <div class="form-group">
@@ -102,8 +100,8 @@ const interests = [
             <div class="form-group">
               <label class="form-label" for="interest">Area of interest</label>
               <select class="form-input" id="interest" name="interest">
-                <option value="">Select a service</option>
-                {interests.map((i) => <option>{i}</option>)}
+                <option value="">Select a topic</option>
+                {interests.map((i) => <option data-key={i.key}>{i.label}</option>)}
               </select>
             </div>
             <div class="form-group">
@@ -122,3 +120,13 @@ const interests = [
     padding-top: var(--space-20);
   }
 </style>
+
+<script>
+  // Pre-select the topic when a page links here with ?interest=<key>.
+  const key = new URLSearchParams(window.location.search).get('interest');
+  const select = document.getElementById('interest') as HTMLSelectElement | null;
+  if (key && select) {
+    const match = Array.from(select.options).find((o) => o.dataset.key === key);
+    if (match) match.selected = true;
+  }
+</script>

@@ -22,7 +22,7 @@ const pages = [
   { slug: 'default', eyebrow: 'ICT recruitment · Canberra', title: 'People-first ICT *recruitment*.' },
   { slug: 'index', eyebrow: 'ICT talent partner · Canberra', title: 'Your ICT *talent* partner.' },
   { slug: 'about', eyebrow: 'About Iybrid', title: 'More than recruitment. It’s *partnership*.' },
-  { slug: 'services', eyebrow: 'Our capabilities', title: 'ICT talent across *every* vertical.' },
+  { slug: 'services', eyebrow: 'Our capabilities', title: 'ICT talent across *six* specialisms.' },
   { slug: 'cyber-security', eyebrow: 'Cyber Security', title: 'Protect your organisation with *expert* talent.' },
   { slug: 'cloud-iaas-paas', eyebrow: 'Cloud IaaS & PaaS', title: 'Cloud expertise, *delivered* to you.' },
   { slug: 'cloud-saas', eyebrow: 'Cloud SaaS', title: 'SaaS professionals who *deliver*.' },
