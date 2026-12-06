@@ -119,7 +119,7 @@
   --duration-fast: 0.2s;
   --duration: 0.3s;
   --duration-slow: 0.4s;
-  --duration-reveal: 0.8s;
+  --duration-reveal: 0.7s;
 
   /* ---------- Focus ---------- */
   --focus-ring: 2px solid var(--color-cyan-bright);

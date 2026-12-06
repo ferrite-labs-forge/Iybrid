@@ -18,7 +18,7 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 ## Phase 3 — Polish
 - [x] **10. SEO.** Unique titles and meta descriptions, Open Graph images, sitemap, robots.txt, LocalBusiness structured data (Canberra).
 - [x] **11. Accessibility pass.** Fix everything below AA; add skip link; test with keyboard only.
-- [ ] **12. Motion pass.** Refine reveal animations and marquee; ensure `prefers-reduced-motion` disables them.
+- [x] **12. Motion pass.** Refine reveal animations and marquee; ensure `prefers-reduced-motion` disables them.
 - [ ] **13. Editorial audit.** Read every page and list any claim that can't be verified, in the PR, for Luke to approve or remove.
 
 ## Backlog
