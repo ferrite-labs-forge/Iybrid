@@ -23,7 +23,7 @@ export const specialisms: Specialism[] = [
     name: 'Cloud IaaS & PaaS',
     href: '/cloud-iaas-paas.html',
     icon: 'cloud-computing',
-    summary: 'Expert engineers for secure cloud migrations, environment optimisation and compliance.',
+    summary: 'Engineers for secure cloud migrations, environment optimisation and compliance.',
   },
   {
     name: 'Cloud SaaS',
