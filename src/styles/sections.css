@@ -570,10 +570,17 @@
   border-color: var(--line);
 }
 
-@media (max-width: 600px) {
+/* Once the panel is full width (single column), a square shape leaves big empty bands above and
+   below the tiles, so let it fit its content. */
+@media (max-width: 880px) {
   .split-visual {
     aspect-ratio: auto;
     min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .split-visual {
     padding: var(--space-5);
   }
 }
