@@ -46,9 +46,9 @@ const endpoint = raw.startsWith('https://') ? raw : '';
   <p class="form-note">
     {
       endpoint ? (
-        <>We'll only use your details to reply to you. You can also email <a href={`mailto:${site.email}`}>{site.email}</a> directly.</>
+        <>We'll only use your details to reply to you (see our <a href="/privacy.html">privacy policy</a>). You can also email <a href={`mailto:${site.email}`}>{site.email}</a> directly.</>
       ) : (
-        <>This opens your email app with your message ready to send. You can also email <a href={`mailto:${site.email}`}>{site.email}</a> directly.</>
+        <>This opens your email app with your message ready to send. You can also email <a href={`mailto:${site.email}`}>{site.email}</a> directly. See our <a href="/privacy.html">privacy policy</a>.</>
       )
     }
   </p>
