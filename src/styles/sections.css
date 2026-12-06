@@ -280,7 +280,7 @@
 }
 
 .cap-card.is-dark .cap-icon {
-  background: rgba(0, 196, 204, 0.15);
+  background: rgba(37, 170, 225, 0.15);
   color: var(--color-cyan-bright);
 }
 
@@ -617,7 +617,7 @@
 }
 
 .feature-tile {
-  background: rgba(20, 27, 46, 0.6);
+  background: rgba(28, 50, 99, 0.6);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--line-dark);
@@ -631,7 +631,7 @@
 
 .feature-tile:hover {
   border-color: var(--color-cyan);
-  background: rgba(20, 27, 46, 0.85);
+  background: rgba(28, 50, 99, 0.85);
   transform: translateY(-2px);
 }
 
@@ -639,8 +639,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(0, 196, 204, 0.1);
-  border: 1px solid rgba(0, 196, 204, 0.2);
+  background: rgba(37, 170, 225, 0.1);
+  border: 1px solid rgba(37, 170, 225, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -783,7 +783,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top right, rgba(0, 196, 204, 0.15), transparent 50%);
+  background: radial-gradient(circle at top right, rgba(37, 170, 225, 0.15), transparent 50%);
   pointer-events: none;
 }
 
@@ -921,7 +921,7 @@ textarea.form-input {
 .form-submit:hover {
   background: var(--color-ink-soft);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(10, 14, 26, 0.15);
+  box-shadow: 0 8px 24px rgba(16, 32, 63, 0.15);
 }
 
 .form-submit:hover svg {

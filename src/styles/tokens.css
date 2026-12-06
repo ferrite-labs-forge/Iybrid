@@ -2,13 +2,14 @@
  * Iybrid design tokens.
  * Extracted from the v3 site (legacy/v3/*.html, shared :root block and repeated values).
  * Where a v3 value failed WCAG AA contrast it has been adjusted; those are marked "AA:".
+ * Colours moved to the logo palette on 2026-12-06: deep logo navy surfaces and the logo blue accent.
  */
 :root {
   /* ---------- Colour: dark surfaces ---------- */
-  --color-bg: #0a0e1a;            /* v3 --bg, deep navy */
-  --color-bg-2: #0e1424;
-  --color-bg-3: #141b2e;
-  --color-navy-tint: #0a2350;
+  --color-bg: #12234a;            /* deep shade of the logo navy #1F3A70 */
+  --color-bg-2: #162a56;
+  --color-bg-3: #1c3263;
+  --color-navy-tint: #1f3a70;     /* logo navy */
 
   /* ---------- Colour: light surfaces ---------- */
   --color-surface: #fafaf7;       /* v3 --surface / --cream */
@@ -17,8 +18,8 @@
   --color-white: #ffffff;
 
   /* ---------- Colour: ink (text on light) ---------- */
-  --color-ink: #0a0e1a;
-  --color-ink-soft: #1f2937;
+  --color-ink: #10203f;
+  --color-ink-soft: #1f3a70;
   --color-ink-muted: #4b5563;
   --color-ink-faint: #6b7280;
 
@@ -30,18 +31,18 @@
   --color-on-dark-faint: rgba(255, 255, 255, 0.55);
 
   /* ---------- Colour: brand accent ---------- */
-  --color-cyan: #00c4cc;
-  --color-cyan-bright: #00ddd8;
-  /* AA: v3 used #008b91 (3.9:1 on cream); #007a80 gives 4.9:1 on cream, 4.6:1 on surface-2. */
-  --color-cyan-deep: #007a80;
-  --color-cyan-glow: rgba(0, 196, 204, 0.18);
-  --color-cyan-wash: rgba(0, 196, 204, 0.08);
-  --color-cyan-border: rgba(0, 196, 204, 0.25);
-  --gradient-accent-text: linear-gradient(135deg, var(--color-cyan-bright) 0%, #7dd4dc 100%);
+  --color-cyan: #25aae1;           /* logo blue */
+  --color-cyan-bright: #4bbbe9;
+  /* AA: the logo blue is only 2.5:1 on cream, so text accents on light use #1a6fa0 (5.3:1 on cream, 5.0:1 on surface-2). */
+  --color-cyan-deep: #1a6fa0;
+  --color-cyan-glow: rgba(37, 170, 225, 0.18);
+  --color-cyan-wash: rgba(37, 170, 225, 0.08);
+  --color-cyan-border: rgba(37, 170, 225, 0.25);
+  --gradient-accent-text: linear-gradient(135deg, var(--color-cyan-bright) 0%, #8fd2f0 100%);
 
   /* ---------- Colour: lines ---------- */
-  --line: rgba(10, 14, 26, 0.08);
-  --line-strong: rgba(10, 14, 26, 0.16);
+  --line: rgba(16, 32, 63, 0.08);
+  --line-strong: rgba(16, 32, 63, 0.16);
   --line-dark: rgba(255, 255, 255, 0.08);
   --line-dark-strong: rgba(255, 255, 255, 0.14);
 
@@ -103,16 +104,16 @@
   --radius-pill: 100px;
 
   /* ---------- Glass effect ---------- */
-  --glass-bg-dark: rgba(20, 27, 46, 0.7);
-  --glass-bg-nav: rgba(10, 14, 26, 0.85);
-  --glass-bg-nav-scrolled: rgba(10, 14, 26, 0.7);
+  --glass-bg-dark: rgba(28, 50, 99, 0.7);
+  --glass-bg-nav: rgba(18, 35, 74, 0.85);
+  --glass-bg-nav-scrolled: rgba(18, 35, 74, 0.7);
   --glass-border-dark: 1px solid var(--line-dark);
   --glass-blur: blur(20px);
   --glass-blur-strong: blur(40px);
 
   /* ---------- Shadows ---------- */
-  --shadow-card-hover: 0 24px 60px -12px rgba(10, 14, 26, 0.12);
-  --shadow-btn-hover: 0 12px 32px rgba(0, 196, 204, 0.15);
+  --shadow-card-hover: 0 24px 60px -12px rgba(16, 32, 63, 0.12);
+  --shadow-btn-hover: 0 12px 32px rgba(37, 170, 225, 0.15);
 
   /* ---------- Motion ---------- */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
