@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+const updated = '6 December 2026';
+---
+
+{/*
+  LUKE: This is a plain-English starting point written for a small business, not legal advice.
+  Check it matches how Iybrid handles personal information, and get advice if the business grows
+  (for example, once annual turnover passes $3 million, the Privacy Act applies in full).
+  The Formspree section assumes the contact form has been set up with Formspree (README → "Contact form").
+*/}
+
+<BaseLayout
+  title="Privacy | Iybrid"
+  description="How Iybrid collects, uses and looks after the personal information you share with us through this website or by email."
+>
+  <PageHero
+    badge="Privacy"
+    crumbs={[{ label: 'Privacy' }]}
+    intro="How we collect, use and look after the personal information you share with us."
+    compact
+  >
+    <Fragment slot="title">Your privacy.</Fragment>
+  </PageHero>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="policy">
+        <p class="policy-updated">Last updated {updated}</p>
+
+        <h2>Who we are</h2>
+        <p>
+          This website is run by {site.legalName} ("Iybrid", "we", "us"), an ICT recruitment and labour hire business
+          based in {site.location}. If you have any questions about this policy, email{' '}
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+
+        <h2>What we collect</h2>
+        <p>We only collect personal information that you choose to give us, such as when you:</p>
+        <ul>
+          <li>
+            fill in the contact or support form on this website (your name, email address and message, and if you
+            choose to add them, your organisation, phone number and area of interest)
+          </li>
+          <li>email us, including any CV or other documents you attach</li>
+        </ul>
+        <p>Please don't send us security clearance paperwork or anything classified.</p>
+
+        <h2>How the forms work</h2>
+        <p>
+          Messages sent through our website forms are processed by{' '}
+          <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, a form service that
+          passes them on to our email. Formspree is based in the United States, so your message may be stored there.
+          Formspree also keeps a copy of each message in our account, which we can delete.
+        </p>
+
+        <h2>How we use it</h2>
+        <ul>
+          <li>to reply to your enquiry or support request</li>
+          <li>if you're a candidate, to talk with you about roles that might suit you</li>
+          <li>if you're an employer, to talk with you about your recruitment needs</li>
+        </ul>
+        <p>
+          We don't sell your information or use it for marketing lists. If you're a candidate, we'll ask you before we
+          share your details with an employer.
+        </p>
+
+        <h2>Cookies and tracking</h2>
+        <p>
+          This website doesn't use analytics, advertising or tracking cookies. Our web host keeps standard server logs
+          (such as IP addresses and the pages requested) to keep the site running and secure.
+        </p>
+
+        <h2>Keeping it safe</h2>
+        <p>
+          We take reasonable steps to protect the information you give us, and we keep it only for as long as we need
+          it to work with you.
+        </p>
+
+        <h2>Seeing, correcting or deleting your information</h2>
+        <p>
+          You can ask to see the personal information we hold about you, ask us to correct it, or ask us to delete it.
+          Just email <a href={`mailto:${site.email}`}>{site.email}</a> and we'll take care of it.
+        </p>
+
+        <h2>Questions or concerns</h2>
+        <p>
+          If you're worried about how we've handled your information, please email us first so we can put it right. You
+          can also contact the{' '}
+          <a href="https://www.oaic.gov.au/" rel="noopener">Office of the Australian Information Commissioner</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy {
+    max-width: 720px;
+  }
+
+  .policy-updated {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-8);
+  }
+
+  .policy h2 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    margin: var(--space-10) 0 var(--space-3);
+  }
+
+  .policy h2:first-of-type {
+    margin-top: 0;
+  }
+
+  .policy p,
+  .policy li {
+    color: var(--color-ink-soft);
+    line-height: var(--leading-relaxed);
+  }
+
+  .policy p {
+    margin-bottom: var(--space-4);
+  }
+
+  .policy ul {
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .policy li {
+    margin-bottom: var(--space-2);
+  }
+
+  .policy a {
+    color: var(--color-cyan-deep);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>
