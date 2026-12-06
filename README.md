@@ -65,6 +65,21 @@ The upload job only runs for `main`, uses the GitHub Environment `production`, a
 
 Never put the FTP details in the code, a commit, an issue or a PR: this repository is public.
 
+## Page not found
+
+The build makes `404.html`, an on-brand "Page not found" page. The host only shows it if `public_html/.htaccess` tells it to. The site never uploads an `.htaccess` of its own, so this is a one-off step in cPanel:
+
+1. Log in to cPanel and open **File Manager**.
+2. Open `public_html`. If you can't see `.htaccess`, click **Settings** (top right), tick **Show Hidden Files (dotfiles)** and save.
+3. Right-click `.htaccess` → **Edit**. Add this line on its own, at the end of the file, without changing any other lines:
+   ```
+   ErrorDocument 404 /404.html
+   ```
+4. Click **Save Changes**.
+5. Check it worked: open `https://iybrid.com.au/this-page-does-not-exist` in a browser. You should see the Iybrid "Page not found" page, not the host's plain error page.
+
+To undo it, delete that line and save.
+
 ## Contact form
 
 The contact and support forms send messages through a form provider, so the site stays static and holds no secrets. It's set up for [Formspree](https://formspree.io); any service that accepts a normal form post and replies with JSON (such as Basin or Getform) also works.

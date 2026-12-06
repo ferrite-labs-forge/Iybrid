@@ -1,12 +1,14 @@
 /**
  * sitemap.xml, built from the files in src/pages so new pages are included automatically.
- * Uses the real .html addresses (the site is built with build.format 'file').
+ * Uses the real .html addresses (the site is built with build.format 'file'). Leaves out 404.
  */
 import type { APIRoute } from 'astro';
 import { site } from '../data/site';
 
 const pages = Object.keys(import.meta.glob('./*.astro'))
   .map((file) => file.replace(/^\.\//, '').replace(/\.astro$/, ''))
+  // The "Page not found" page isn't a real page for search engines.
+  .filter((name) => name !== '404')
   .map((name) => (name === 'index' ? '/' : `/${name}.html`))
   .sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
 
