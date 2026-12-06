@@ -8,6 +8,8 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { site } from '../data/site';
 
 interface Props {
@@ -15,10 +17,19 @@ interface Props {
   description: string;
   /** Show the shared CTA band above the footer. v3 shows it on most pages. */
   showCta?: boolean;
+  /** Structured data (schema.org) to add to the page as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, showCta = true } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const { title, description, showCta = true, jsonLd } = Astro.props;
+// The home page is /index.html on disk but its address is the site root.
+const path = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1');
+const canonical = new URL(path, site.url).href;
+
+// Link-preview image: public/og/<page>.jpg (made by scripts/make-og-images.mjs), else the default.
+const slug = Astro.url.pathname.replace(/^\/|\.html$/g, '') || 'index';
+const ogFile = existsSync(join(process.cwd(), 'public', 'og', `${slug}.jpg`)) ? slug : 'default';
+const ogImage = new URL(`/og/${ogFile}.jpg`, site.url).href;
 ---
 
 <!doctype html>
@@ -29,6 +40,19 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${title}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="theme-color" content="#0a0e1a" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />

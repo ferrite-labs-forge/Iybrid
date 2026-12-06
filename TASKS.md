@@ -16,7 +16,7 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 - [x] **9. Contact form.** Working form with spam protection, configured via environment variables. Document setup in the README.
 
 ## Phase 3 — Polish
-- [ ] **10. SEO.** Unique titles and meta descriptions, Open Graph images, sitemap, robots.txt, LocalBusiness structured data (Canberra).
+- [x] **10. SEO.** Unique titles and meta descriptions, Open Graph images, sitemap, robots.txt, LocalBusiness structured data (Canberra).
 - [ ] **11. Accessibility pass.** Fix everything below AA; add skip link; test with keyboard only.
 - [ ] **12. Motion pass.** Refine reveal animations and marquee; ensure `prefers-reduced-motion` disables them.
 - [ ] **13. Editorial audit.** Read every page and list any claim that can't be verified, in the PR, for Luke to approve or remove.
