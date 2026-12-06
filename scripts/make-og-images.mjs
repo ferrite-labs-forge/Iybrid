@@ -35,6 +35,7 @@ const pages = [
   { slug: 'support', eyebrow: 'Support', title: 'We’re here when you *need* us.' },
   { slug: 'privacy', eyebrow: 'Privacy', title: 'Your *privacy*.' },
   { slug: 'candidate-tips', eyebrow: 'Candidate tips', title: 'CV and interview *tips*.' },
+  { slug: 'government-hiring', eyebrow: 'Guide for government hirers', title: 'Hiring ICT people in *government*.' },
 ];
 
 const fonts = `

@@ -136,6 +136,10 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
           ))
         }
       </ol>
+      <p class="gov-guide-line reveal">
+        Hiring for a government agency? Read our{' '}
+        <a href="/government-hiring.html">plain guide to panels, APS levels and clearances</a>.
+      </p>
     </div>
   </section>
 
@@ -182,6 +186,19 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
 </BaseLayout>
 
 <style>
+  .gov-guide-line {
+    margin-top: var(--space-10);
+    text-align: center;
+    color: var(--color-on-dark-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .gov-guide-line a {
+    color: var(--color-cyan-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .engage-card {
     display: flex;
     flex-direction: column;
