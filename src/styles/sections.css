@@ -1014,8 +1014,31 @@ textarea.form-input {
   animation: marquee 35s linear infinite;
 }
 
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+/* Soft fade at both edges so items glide in and out rather than being cut off. */
+.motion-ok .marquee::before,
+.motion-ok .marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(12vw, 160px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.motion-ok .marquee::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg), transparent);
+}
+
+.motion-ok .marquee::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg), transparent);
 }
 
 @keyframes marquee {

@@ -18,8 +18,8 @@ Work top to bottom. One task per pull request. Tick the box in the same PR.
 ## Phase 3 — Polish
 - [x] **10. SEO.** Unique titles and meta descriptions, Open Graph images, sitemap, robots.txt, LocalBusiness structured data (Canberra).
 - [x] **11. Accessibility pass.** Fix everything below AA; add skip link; test with keyboard only.
-- [ ] **12. Motion pass.** Refine reveal animations and marquee; ensure `prefers-reduced-motion` disables them.
-- [ ] **13. Editorial audit.** Read every page and list any claim that can't be verified, in the PR, for Luke to approve or remove.
+- [x] **12. Motion pass.** Refine reveal animations and marquee; ensure `prefers-reduced-motion` disables them.
+- [x] **13. Editorial audit.** Read every page and list any claim that can't be verified, in the PR, for Luke to approve or remove.
 
 ## Backlog
 _Agent: add discovered work here rather than doing it unasked._
@@ -29,7 +29,7 @@ _Agent: add discovered work here rather than doing it unasked._
 - [x] **Footer details.** v3 had a placeholder phone number, `#` links for LinkedIn, X, Privacy and Terms, and a newsletter form that didn't send anything. These were left out of the Astro footer. Add them back once the real URLs, number and documents exist. No ABN for now (Luke, 2026-12-05). _Closed 2026-12-06: Luke has no social links or phone number to add, and no newsletter. A short privacy page was added and linked from the footer and forms; no terms page._
 - [ ] **Check site colours against the logo.** Luke's logo files use navy `#1F3A70` and blue `#25AAE1`; the v3 palette (now in `tokens.css`) uses `#0A0E1A` and cyan `#00C4CC`. Ask Luke whether the site palette should move closer to the logo.
 - [x] **Support emergency line.** v3's support page offered an after-hours emergency phone line with a placeholder number. Task 3 replaced that card with a "New enquiries" card. Add it back only if Iybrid will run an emergency line, with the real number. _Closed 2026-12-06: no after-hours line (Luke)._
-- [ ] **Claims for Luke to confirm (task 13).** Kept from v3 in task 3 but not checked: "within one business day" replies, business hours 8:30 to 5:30, experience placing security-cleared candidates, working across government and private sector, "federal and enterprise environments" on the home hero card, and the cyber security "Why this matters" tiles.
+- [ ] **Claims for Luke to confirm (task 13).** Kept from v3 in task 3 but not checked: "within one business day" replies, business hours 8:30 to 5:30, experience placing security-cleared candidates, working across government and private sector, "federal and enterprise environments" on the home hero card, and the cyber security "Why this matters" tiles. _Task 13 (2026-12-06): every page re-read; the full list of claims to approve, soften or remove is in the task 13 pull request. Change copy once Luke has answered._
 - [ ] **Make the PR checks required.** Once task 4's checks have run on a PR, Luke can turn on branch protection for `main` (Settings → Branches) and mark "Build (no warnings)", "Link check" and "Lighthouse" as required, so a PR can't be merged while one is failing.
 - [ ] **Dev-tool audit warnings.** `npm audit` reports 5 moderate issues in packages used only by the link checker and Lighthouse CI (old `glob`, `minimatch`, `rimraf`). They never ship to the website. Recheck when `@lhci/cli` or `linkinator` release updates.
 - [x] **First live publish.** _Done 2026-12-06: Luke set up the `production` environment (required reviewer, FTP secrets, `FTP_SERVER_DIR`), dry runs passed, and the first real upload went to `public_html` with nothing deleted._

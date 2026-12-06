@@ -59,9 +59,13 @@ const ogImage = new URL(`/og/${ogFile}.jpg`, site.url).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       // Enable reveal animations only when JS runs and the visitor allows motion.
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('motion-ok');
-      }
+      // Follows the setting live, so turning motion off mid-visit stops everything straight away.
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var apply = function () {
+        document.documentElement.classList.toggle('motion-ok', !reduce.matches);
+      };
+      apply();
+      if (reduce.addEventListener) reduce.addEventListener('change', apply);
     </script>
   </head>
   <body>
@@ -96,6 +100,10 @@ const ogImage = new URL(`/og/${ogFile}.jpg`, site.url).href;
       } else {
         targets.forEach((el) => el.classList.add('in'));
       }
+      // If motion is switched on mid-visit, show everything rather than hiding content that was never observed.
+      window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => {
+        targets.forEach((el) => el.classList.add('in'));
+      });
     </script>
   </body>
 </html>
