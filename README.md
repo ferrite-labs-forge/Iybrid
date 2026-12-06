@@ -81,7 +81,7 @@ No captcha, so no third-party script slows the page. If spam gets through, Forms
 ### One-off setup (repo owner)
 1. Create a free Formspree account using the inbox that should receive messages, then **New form**. Copy the form's endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
 2. In Formspree's form settings, check that spam filtering is on and the honeypot is enabled.
-3. GitHub repo → Settings → Secrets and variables → Actions → **Variables** tab → **New repository variable**: name `CONTACT_FORM_ENDPOINT`, value the endpoint from step 1. It's a variable rather than a secret because the address appears in the page anyway.
+3. GitHub repo → Settings → Secrets and variables → Actions → **Variables** tab → **New repository variable**: name `CONTACT_FORM_ENDPOINT`, value the endpoint from step 1. It's a variable rather than a secret because the address appears in the page anyway. Use **Repository variables**, not the `production` environment's variables: the build step can't see environment variables.
 4. The next deploy builds the forms with it. Send a test message from the live contact page, and confirm it with Formspree the first time (it sends a confirmation email).
 
 To try it locally, copy `.env.example` to `.env` and set `PUBLIC_CONTACT_FORM_ENDPOINT`. The address must start with `https://`, or the forms fall back to the email app.
