@@ -1,0 +1,371 @@
+---
+/**
+ * Plain guide for government hirers: how agencies usually buy ICT people, APS/EL role levels,
+ * clearances for contractors, and what to have ready for a brief.
+ * General information only, linked to official sources. Never say or imply Iybrid is on a panel
+ * until it is (TASKS.md backlog → "Government supplier panel line").
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+
+const checked = 'December 2026';
+
+const buyingRoutes = [
+  {
+    title: 'Digital Marketplace Panel 2',
+    body: 'Run by the Digital Transformation Agency through BuyICT. It covers ICT labour hire (temporary ICT roles) and ICT professional and consulting services. Commonwealth agencies can choose to use it, and state and territory agencies can opt in.',
+    link: { label: 'BuyICT on dta.gov.au', href: 'https://www.dta.gov.au/buyict' },
+  },
+  {
+    title: 'People Panel',
+    body: "Run by the Department of Finance. Its labour hire services cover temporary roles usually done by APS staff, such as backfill or surge work, and placement services where a person joins the APS directly, in ICT or other roles.",
+    link: { label: 'People Panel on finance.gov.au', href: 'https://www.finance.gov.au/government/procurement/whole-australian-government-procurement' },
+  },
+  {
+    title: "Your agency's own rules",
+    body: 'Some agencies have their own arrangements or extra steps, and state and territory governments, including the ACT, have their own buying rules. Your procurement team will know which route applies to a role.',
+    link: { label: "Finance's \"Which panel do I use?\" guide", href: 'https://www.finance.gov.au/sites/default/files/2026-05/which-panel-do-i-use_accessible-version.pdf' },
+  },
+];
+
+const levels = [
+  { name: 'APS 1 to 4', body: 'Entry-level and support roles, working under direction. In ICT, for example, service desk and junior support roles.' },
+  { name: 'APS 5 and 6', body: 'Experienced practitioners who work more independently, such as analysts, engineers and administrators.' },
+  { name: 'Executive Level 1', body: 'Senior specialists and team leaders, often responsible for a technical area or a small team.' },
+  { name: 'Executive Level 2', body: 'Principal specialists and managers of larger teams or programs of work.' },
+  { name: 'Senior Executive Service', body: 'Senior leaders, such as branch heads and chief information officers.' },
+];
+
+const briefItems = [
+  'The role level you would advertise it at, such as APS6 or EL1',
+  'The clearance level needed, and whether you can sponsor one',
+  'Start date, how long the work runs, and any chance of extension',
+  'Where the work is done, and how much is on site',
+  'The skills, platforms and certifications that matter most',
+  'How you plan to engage, such as a panel or another arrangement',
+  'Your budget or daily rate range, if you have one',
+];
+---
+
+<BaseLayout
+  title="Hiring ICT people in government: a plain guide | Iybrid"
+  description="A plain guide for Australian Government hirers: how agencies usually engage ICT contractors, APS and EL role levels, security clearances for contractors, and what to have ready for a brief."
+>
+  <PageHero
+    badge="Guide for government hirers"
+    crumbs={[{ label: 'Employers', href: '/employers.html' }, { label: 'Government hiring guide' }]}
+    intro="How agencies usually engage ICT contractors, what APS and EL levels mean for a role, and how clearances work for contractors. General information, not procurement advice."
+  >
+    <Fragment slot="title">Hiring ICT people in<br /><span class="gradient-accent">government</span>.</Fragment>
+    <Fragment slot="actions">
+      <a href="#brief" class="btn btn-primary">What to have ready <Icon name="arrow-right" size={16} /></a>
+      <a href="#buying" class="btn btn-ghost">How agencies buy</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section section-light" id="buying">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">How agencies buy</p>
+          <h2 class="section-title">The usual<br /><span class="serif-accent">routes</span>.</h2>
+          <p class="section-intro">
+            Australian Government agencies usually engage contractors and labour hire through whole-of-government
+            supplier lists, called panels. Which one applies depends on the role and how the person will be engaged.
+          </p>
+        </div>
+      </div>
+      <ul class="guide-grid reveal-stagger" role="list">
+        {
+          buyingRoutes.map((r) => (
+            <li class="guide-card">
+              <h3>{r.title}</h3>
+              <p>{r.body}</p>
+              <a href={r.link.href} class="guide-link" rel="noopener">{r.link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="guide-note reveal">
+        <p class="guide-note-title">Ask early about panels</p>
+        <p>
+          If a role can only be filled through a particular panel, ask any recruiter whether they're on it before
+          you start. We'll always tell you plainly where we stand, so you don't lose time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream" id="levels">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-left">
+          <p class="eyebrow">Role levels</p>
+          <h2 class="section-title">APS and EL,<br /><span class="serif-accent">explained</span>.</h2>
+          <p class="section-intro">
+            Contract roles are often described against Australian Public Service levels, such as "APS6 equivalent"
+            or "EL1 equivalent". Contractors aren't APS employees, but the level is a useful shorthand for how
+            senior a role is.
+          </p>
+        </div>
+      </div>
+      <dl class="level-list reveal-stagger">
+        {
+          levels.map((l) => (
+            <div class="level-item">
+              <dt>{l.name}</dt>
+              <dd>{l.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="guide-source reveal">
+        A simplified summary. The Australian Public Service Commission publishes the official{' '}
+        <a href="https://www.apsc.gov.au/working-aps/aps-employees-and-managers/classifications" rel="noopener">classification
+        and work level standards</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-dark on-dark" id="clearances">
+    <div class="container">
+      <div class="split-layout reveal">
+        <div class="split-content">
+          <p class="eyebrow">Security clearances</p>
+          <h2 class="section-title">Clearances for<br /><span class="serif-accent">contractors</span>.</h2>
+          <p>
+            Many Canberra ICT roles need an Australian Government security clearance. These are the basics from the
+            Australian Government Security Vetting Agency (AGSVA). Your agency security adviser has the final say.
+          </p>
+          <a href="https://www.agsva.gov.au/sponsors/roles-responsibilities" class="btn btn-primary" rel="noopener">AGSVA guidance for sponsors <Icon name="arrow-up-right" size={16} /></a>
+        </div>
+        <ul class="clearance-points" role="list">
+          <li>
+            <strong>The agency sponsors.</strong> A contractor working for a government agency is sponsored for a
+            clearance by that agency. People can't apply for a clearance themselves.
+          </li>
+          <li>
+            <strong>Defence industry can sponsor too.</strong> Members of the Defence Industry Security Program (DISP)
+            can sponsor clearances up to Negative Vetting 2.
+          </li>
+          <li>
+            <strong>Allow time.</strong> New clearances can take a while.{' '}
+            <a href="https://www.agsva.gov.au/applicants/timeframes" rel="noopener">AGSVA publishes current processing
+            times</a>{' '}for each level.
+          </li>
+          <li>
+            <strong>Say what's needed up front.</strong> Put the clearance level in the brief, and say whether you'd
+            consider someone who doesn't hold one yet. It changes who we can put forward and how soon they can start.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light" id="brief">
+    <div class="container">
+      <div class="split-layout reveal">
+        <div class="split-content">
+          <p class="eyebrow">Before you call us</p>
+          <h2 class="section-title">What to have<br /><span class="serif-accent">ready</span>.</h2>
+          <p class="brief-intro">
+            You don't need all of this to start a conversation, but each answer helps us find the right people
+            sooner. See the <a href="/employers.html#process">employers page</a> for how we work from brief to
+            first day.
+          </p>
+          <a href="/contact.html?interest=contract" class="btn btn-dark">Discuss a role <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <ul class="brief-list" role="list">
+          {briefItems.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      <p class="guide-source guide-checked reveal">
+        Checked against official sources in {checked}. Panels and rules change, so confirm the details with your
+        procurement and security teams.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  @media (max-width: 980px) {
+    .guide-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    border: 1px solid var(--color-surface-3);
+  }
+
+  .guide-card h3 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-3);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .guide-card p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .guide-link,
+  .guide-source a,
+  .brief-intro a {
+    color: var(--color-cyan-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .guide-link {
+    margin-top: auto;
+    padding-top: var(--space-5);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    align-self: flex-start;
+  }
+
+  .guide-note {
+    max-width: 760px;
+    margin: var(--space-10) auto 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--color-cyan-wash);
+    border: 1px solid var(--color-cyan-border);
+  }
+
+  .guide-note-title {
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+  }
+
+  .guide-note p:not(.guide-note-title) {
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .level-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .level-item {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: var(--space-6);
+    align-items: baseline;
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    border: 1px solid var(--color-surface-3);
+  }
+
+  @media (max-width: 700px) {
+    .level-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+
+  .level-item dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    color: var(--color-cyan-deep);
+  }
+
+  .level-item dd {
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .guide-source {
+    max-width: 760px;
+    margin: var(--space-8) auto 0;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .guide-checked {
+    margin-top: var(--space-16);
+  }
+
+  .clearance-points {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .clearance-points li {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line-dark);
+    color: var(--color-on-dark-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .clearance-points strong {
+    display: block;
+    color: var(--color-on-dark);
+    margin-bottom: var(--space-1);
+  }
+
+  .clearance-points a {
+    color: var(--color-cyan-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .brief-intro {
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .brief-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .brief-list li {
+    position: relative;
+    padding: var(--space-4) var(--space-5) var(--space-4) var(--space-12);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    border: 1px solid var(--color-surface-3);
+    color: var(--color-ink);
+    line-height: var(--leading-relaxed);
+  }
+
+  .brief-list li::before {
+    content: '';
+    position: absolute;
+    left: var(--space-5);
+    top: 1.45em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-cyan);
+  }
+</style>
