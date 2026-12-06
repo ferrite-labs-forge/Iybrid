@@ -2,6 +2,7 @@
 /**
  * Scrolling strip of specialisms (v3 .marquee). The list is rendered twice so the loop is seamless;
  * the copy is hidden from screen readers. Without motion it becomes a static, wrapped list.
+ * When it moves, a pause button lets anyone stop it (WCAG 2.2.2 Pause, Stop, Hide).
  */
 import Icon from './Icon.astro';
 import type { IconName } from '../data/icons';
@@ -14,7 +15,11 @@ interface Props {
 const { label, items } = Astro.props;
 ---
 
-<div class="marquee on-dark">
+<div class="marquee on-dark" data-marquee>
+  <button type="button" class="marquee-toggle" aria-pressed="false" aria-label="Pause scrolling list">
+    <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+    <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" /></svg>
+  </button>
   <div class="marquee-track">
     {
       [false, true].map((copy) => (
@@ -30,3 +35,60 @@ const { label, items } = Astro.props;
     }
   </div>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
+    const button = marquee.querySelector<HTMLButtonElement>('.marquee-toggle');
+    button?.addEventListener('click', () => {
+      const paused = !marquee.classList.contains('is-paused');
+      marquee.classList.toggle('is-paused', paused);
+      button.setAttribute('aria-pressed', String(paused));
+      button.setAttribute('aria-label', paused ? 'Play scrolling list' : 'Pause scrolling list');
+    });
+  });
+</script>
+
+<style>
+  .marquee-toggle {
+    display: none;
+    position: absolute;
+    right: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-on-dark);
+    background: var(--color-bg);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    /* Fade the strip out behind the button so text never runs underneath it. */
+    box-shadow: -28px 0 24px 8px var(--color-bg);
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .marquee-toggle:hover {
+    border-color: var(--color-cyan-border);
+    color: var(--color-cyan-bright);
+  }
+
+  /* Only offer the button when the strip actually moves. */
+  :global(.motion-ok) .marquee-toggle {
+    display: inline-flex;
+  }
+
+  .icon-play,
+  .is-paused .icon-pause {
+    display: none;
+  }
+
+  .is-paused .icon-play {
+    display: block;
+  }
+
+  :global(.motion-ok) .is-paused :global(.marquee-track) {
+    animation-play-state: paused;
+  }
+</style>
