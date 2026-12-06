@@ -3,11 +3,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Marquee from '../components/Marquee.astro';
 import { specialisms, marqueeItems } from '../data/specialisms';
+import { site } from '../data/site';
+
+// LocalBusiness structured data for search engines. EmploymentAgency is schema.org's
+// LocalBusiness type for recruiters. Only published facts: no street address, phone or hours.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'EmploymentAgency',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  legalName: site.legalName,
+  url: `${site.url}/`,
+  email: site.email,
+  description: site.tagline,
+  logo: `${site.url}/brand/iybrid-logo.png`,
+  image: `${site.url}/og/default.jpg`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Canberra',
+    addressRegion: 'ACT',
+    addressCountry: 'AU',
+  },
+  areaServed: { '@type': 'Country', name: 'Australia' },
+  knowsAbout: specialisms.map((s) => s.name),
+};
 ---
 
 <BaseLayout
   title="Iybrid | ICT recruitment and labour hire, Canberra"
   description="Iybrid is a people-first ICT recruitment and labour hire business in Canberra, built on more than 17 years of industry experience."
+  jsonLd={business}
 >
   <section class="hero on-dark">
     <div class="hero-grid-bg" aria-hidden="true"></div>

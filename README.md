@@ -96,6 +96,8 @@ To try it locally, copy `.env.example` to `.env` and set `PUBLIC_CONTACT_FORM_EN
 | `src/components/` | `Nav`, `Footer`, `CtaBand`, `Icon`, `SpecialismPage` (layout for the six specialism pages), `SiteForm` (contact and support forms) |
 | `src/data/site.ts` | Navigation links and published contact details |
 | `src/pages/` | One file per page |
+| `public/og/` | Link-preview images (1200 × 630) for each page, made by `scripts/make-og-images.mjs`. Re-run it after adding a page or changing a page heading |
+| `src/pages/sitemap.xml.ts` | Builds `sitemap.xml` from the pages folder, so new pages are listed automatically. `public/robots.txt` points search engines to it |
 | `public/brand/` | Logo PNGs (never redraw or recolour). `iybrid-logo.png` and `iybrid-mark.png` are from Luke's source files; `iybrid-logo-white.png` is the white logo from v3, used on dark backgrounds until an official white version exists |
 | `public/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Made from `iybrid-mark.png`, padded to a square without stretching |
 | `Iybrid logo (Source files)/` | Luke's original logo source files |
