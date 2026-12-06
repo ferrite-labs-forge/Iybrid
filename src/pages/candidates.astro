@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import SiteForm from '../components/SiteForm.astro';
 import { specialisms } from '../data/specialisms';
 import type { IconName } from '../data/icons';
 
@@ -56,7 +56,18 @@ const clearanceLevels: { name: string; text: string }[] = [
   { name: 'Positive Vetting', text: 'Access up to TOP SECRET, including some caveated information.' },
 ];
 
-const candidateMailto = `mailto:${site.email}?subject=${encodeURIComponent('Candidate enquiry')}`;
+const workTypes = ['Contract or labour hire', 'Permanent', 'Open to either'];
+
+const clearanceOptions = [
+  'None',
+  'Baseline',
+  'Negative Vetting 1',
+  'Negative Vetting 2',
+  'Positive Vetting',
+  'Held one before (lapsed)',
+  'Not sure',
+];
+
 ---
 
 <BaseLayout
@@ -70,7 +81,7 @@ const candidateMailto = `mailto:${site.email}?subject=${encodeURIComponent('Cand
   >
     <Fragment slot="title">Your next ICT role,<br />found <span class="gradient-accent">together</span>.</Fragment>
     <Fragment slot="actions">
-      <a href="#get-in-touch" class="btn btn-primary">Get in touch <Icon name="arrow-right" size={16} /></a>
+      <a href="#get-in-touch" class="btn btn-primary">Register your interest <Icon name="arrow-right" size={16} /></a>
       <a href="#clearances" class="btn btn-ghost">Security clearances</a>
     </Fragment>
   </PageHero>
@@ -204,22 +215,84 @@ const candidateMailto = `mailto:${site.email}?subject=${encodeURIComponent('Cand
   <section class="section section-light" id="get-in-touch">
     <div class="container">
       <div class="section-header-center reveal">
-        <p class="eyebrow">Get in touch</p>
+        <p class="eyebrow">Register your interest</p>
         <h2 class="section-title">Let's talk about<br />what's <span class="serif-accent">next</span>.</h2>
         <p class="section-intro">
-          Tell us a little about yourself and the kind of role you're after. You're welcome to attach your CV to an
-          email.
+          Tell us a little about yourself and the kind of role you're after. No need to attach a CV: if a role looks
+          like a good fit, we'll ask for it after we've talked.
         </p>
       </div>
-      <div class="contact-actions reveal">
-        <a href={candidateMailto} class="btn btn-dark"><Icon name="mail" size={16} /> Email {site.email}</a>
-        <a href="/contact.html?interest=candidate" class="btn btn-outline">Use the contact form <Icon name="arrow-right" size={16} /></a>
+      <div class="form-wrap register-form reveal">
+        <h2>About you</h2>
+        <p>We'll reply by email to arrange a time to talk.</p>
+        <SiteForm subject="Candidate registration" submitLabel="Register interest">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="first-name">First name</label>
+              <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="last-name">Last name</label>
+              <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone (optional)</label>
+              <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="specialism">Main area</label>
+              <select class="form-input" id="specialism" name="specialism">
+                <option value="">Select an area</option>
+                {specialisms.map((sp) => <option>{sp.name}</option>)}
+                <option>Other ICT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="work-type">Type of work</label>
+              <select class="form-input" id="work-type" name="work-type">
+                <option value="">Select a type</option>
+                {workTypes.map((w) => <option>{w}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="clearance">Security clearance (optional)</label>
+            <select class="form-input" id="clearance" name="clearance" aria-describedby="clearance-hint">
+              <option value="">Select one</option>
+              {clearanceOptions.map((c) => <option>{c}</option>)}
+            </select>
+            <p class="form-hint" id="clearance-hint">Just the level. Please don't send clearance paperwork.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">About you and what you're looking for</label>
+            <textarea class="form-input" id="message" name="message" placeholder="Your current role, key skills, and the kind of work or team you'd like next" required></textarea>
+          </div>
+        </SiteForm>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .register-form {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .form-hint {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+
   .steps-five {
     grid-template-columns: repeat(5, 1fr);
   }
