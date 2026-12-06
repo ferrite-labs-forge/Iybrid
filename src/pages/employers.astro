@@ -6,22 +6,28 @@ import { site } from '../data/site';
 import { specialisms } from '../data/specialisms';
 import type { IconName } from '../data/icons';
 
-const engagements: { icon: IconName; title: string; body: string; points: string[] }[] = [
+const engagements: { icon: IconName; title: string; body: string; points: string[]; key: string; cta: string }[] = [
   {
     icon: 'clock',
     title: 'Contract',
+    key: 'contract',
+    cta: 'Discuss a contract role',
     body: 'Specialists engaged for a defined project or period, when you need particular skills for a set time.',
     points: ['Set start and end dates, with the option to extend', 'Suits projects, programs and peak workloads', 'Bring in specialist skills without adding permanent headcount'],
   },
   {
     icon: 'users',
     title: 'Labour hire',
+    key: 'labour-hire',
+    cta: 'Discuss labour hire',
     body: 'Skilled people who work in your team while Iybrid looks after their employment.',
     points: ['Iybrid runs their pay and superannuation', 'Scale your team up or down as work changes', 'One point of contact for each placement'],
   },
   {
     icon: 'building',
     title: 'Permanent placement',
+    key: 'permanent',
+    cta: 'Discuss a permanent hire',
     body: 'We find and introduce people who join your organisation directly as ongoing employees.',
     points: ['For roles at the core of your team', 'Assessed for skills, experience and fit with your culture', 'Support through offer and onboarding'],
   },
@@ -89,7 +95,7 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
       <ul class="cap-grid reveal-stagger" role="list">
         {
           engagements.map((e, i) => (
-            <li class="cap-card">
+            <li class="cap-card engage-card">
               <span class="cap-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div class="cap-icon"><Icon name={e.icon} size={22} /></div>
               <h3>{e.title}</h3>
@@ -97,6 +103,9 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
               <ul class="tick-list">
                 {e.points.map((p) => <li>{p}</li>)}
               </ul>
+              <a href={`/contact.html?interest=${e.key}`} class="card-link">
+                {e.cta} <Icon name="arrow-right" size={14} />
+              </a>
             </li>
           ))
         }
@@ -173,6 +182,30 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
 </BaseLayout>
 
 <style>
+  .engage-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-5);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-cyan);
+    text-underline-offset: 0.25em;
+  }
+
+  .card-link:hover {
+    color: var(--color-cyan-deep);
+  }
+
   .tick-list {
     list-style: none;
     display: grid;

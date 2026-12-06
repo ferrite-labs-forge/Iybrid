@@ -51,6 +51,11 @@ const business = {
           <a href="/contact.html" class="btn btn-primary">Book a consultation <Icon name="arrow-right" size={16} /></a>
           <a href="/services.html" class="btn btn-ghost">Explore services</a>
         </div>
+        <ul class="hero-facts" role="list">
+          <li>Australian owned and operated</li>
+          <li>Canberra based</li>
+          <li>ICT only</li>
+        </ul>
         <dl class="hero-meta">
           <div class="meta-item">
             <dt class="meta-label">Years industry<br />experience</dt>
@@ -243,6 +248,33 @@ const business = {
     display: flex;
     gap: var(--space-3);
     flex-wrap: wrap;
+  }
+
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin-top: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-on-dark-soft);
+  }
+
+  .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .hero-facts li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-cyan-bright);
   }
 
   .hero-meta {
