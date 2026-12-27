@@ -15,7 +15,7 @@ const isActive = (href: string) => normalise(href) === normalise(currentPath);
 <div class="nav-wrap on-dark" data-nav>
   <nav class="nav" aria-label="Main">
     <a href="/" class="nav-logo">
-      <img src="/brand/iybrid-logo-white.png" alt="Iybrid home" width="52" height="26" />
+      <img src="/brand/iybrid-logo-white.png" alt="Iybrid home" width="68" height="34" />
     </a>
 
     <ul class="nav-links">
@@ -145,7 +145,7 @@ const isActive = (href: string) => normalise(href) === normalise(currentPath);
   }
 
   .nav-logo img {
-    height: 26px;
+    height: 34px;
     width: auto;
   }
 
@@ -161,7 +161,7 @@ const isActive = (href: string) => normalise(href) === normalise(currentPath);
     align-items: center;
     gap: 6px;
     color: var(--color-on-dark-soft);
-    font-size: 0.84375rem;
+    font-size: var(--text-base-sm);
     font-weight: 450;
     letter-spacing: -0.01em;
     padding: var(--space-2) var(--space-4);
@@ -199,7 +199,9 @@ const isActive = (href: string) => normalise(href) === normalise(currentPath);
   .nav-toggle {
     display: none;
     color: var(--color-on-dark);
-    padding: var(--space-1);
+    /* 44px target, pulled in so the icon still lines up with the bar. */
+    padding: 10px;
+    margin: -6px -10px -6px 0;
     border-radius: var(--radius);
   }
 

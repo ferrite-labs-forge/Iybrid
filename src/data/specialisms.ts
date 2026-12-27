@@ -1,64 +1,69 @@
 /**
- * The six ICT specialisms, used by the home page cards and the marquee strips.
- * Summaries are the v3 home page card copy. Each links to its own specialism page.
+ * The six ICT specialisms, used by the home page list, the services page and the marquee strip.
+ * Summaries are the v3 home page card copy; "covers" lists the main areas under each one. Each links to its own specialism page.
  */
 import type { IconName } from './icons';
+import type { SpecialismSlug } from './specialism-art';
 
 export interface Specialism {
   name: string;
+  slug: SpecialismSlug;
   href: string;
   icon: IconName;
   summary: string;
+  covers: string[];
 }
 
 export const specialisms: Specialism[] = [
   {
     name: 'Cyber Security',
+    slug: 'cyber-security',
     href: '/cyber-security.html',
     icon: 'shield-lock',
     summary:
       "Tailored personnel to protect your organisation's critical assets, from threat detection to compliance.",
+    covers: ['Threat detection', 'Compliance', 'Assessments', 'GRC'],
   },
   {
     name: 'Cloud IaaS & PaaS',
+    slug: 'cloud-iaas-paas',
     href: '/cloud-iaas-paas.html',
     icon: 'cloud-computing',
     summary: 'Engineers for secure cloud migrations, environment optimisation and compliance.',
+    covers: ['Azure', 'AWS', 'Migrations', 'Cloud security'],
   },
   {
     name: 'Cloud SaaS',
+    slug: 'cloud-saas',
     href: '/cloud-saas.html',
     icon: 'apps',
     summary: 'SaaS specialists across Microsoft 365, ServiceNow and the full collaboration stack.',
+    covers: ['Microsoft 365', 'SaaS migrations', 'Advanced configuration'],
   },
   {
     name: 'Desktop Modernisation',
+    slug: 'desktop-modernisation',
     href: '/desktop-modernisation.html',
     icon: 'device-laptop',
     summary: 'Professionals modernising end-user environments at enterprise scale with Intune and AVD.',
+    covers: ['Microsoft Intune', 'Azure Virtual Desktop', 'Endpoint security', 'Windows migrations'],
   },
   {
     name: 'Managed Services',
+    slug: 'managed-services',
     href: '/managed-services.html',
     icon: 'settings',
     summary: 'Application delivery and service operations professionals across virtualised and cloud-native stacks.',
+    covers: ['Service desk', 'Application delivery', 'Monitoring and operations'],
   },
   {
     name: 'Infrastructure Engineering',
+    slug: 'infrastructure-engineering',
     href: '/infrastructure-engineering.html',
     icon: 'network',
     summary: 'Engineers designing and operating robust IT environments: on-premises, hybrid and cloud-native.',
+    covers: ['Networking', 'Server and storage', 'Backup and DR', 'Hybrid infrastructure'],
   },
-];
-
-/** Home page marquee (v3 wording). */
-export const marqueeItems: { icon: IconName; text: string }[] = [
-  { icon: 'shield-check', text: 'Cyber Security Specialists' },
-  { icon: 'cloud', text: 'Cloud IaaS, PaaS & SaaS' },
-  { icon: 'server', text: 'Infrastructure Engineering' },
-  { icon: 'device-desktop', text: 'Desktop Modernisation' },
-  { icon: 'settings', text: 'Managed Services' },
-  { icon: 'building', text: 'Australian Owned & Operated' },
 ];
 
 /** Services page marquee: the six specialisms by name. */

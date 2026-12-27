@@ -6,10 +6,12 @@
  * "title", "disciplines-title" and "why-title" slots.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SpecialismArt from './SpecialismArt.astro';
 import PageHero from './PageHero.astro';
 import FeatureTiles from './FeatureTiles.astro';
 import Icon from './Icon.astro';
 import type { IconName } from '../data/icons';
+import type { SpecialismSlug } from '../data/specialism-art';
 
 export interface Discipline {
   icon: IconName;
@@ -57,11 +59,13 @@ const {
 } = Astro.props;
 
 // Opens the contact form with this specialism already chosen, e.g. ?interest=cyber-security.
-const contactHref = `/contact.html?interest=${Astro.url.pathname.replace(/^\//, '').replace(/\.html$/, '')}`;
+const slug = Astro.url.pathname.replace(/^\//, '').replace(/\.html$/, '') as SpecialismSlug;
+const contactHref = `/contact.html?interest=${slug}`;
 ---
 
 <BaseLayout title={title} description={description}>
   <PageHero badge={name} crumbs={[{ label: 'Services', href: '/services.html' }, { label: name }]} intro={intro}>
+    <SpecialismArt slot="art" slug={slug} />
     <Fragment slot="title"><slot name="title" /></Fragment>
     <Fragment slot="actions">
       <a href={contactHref} class="btn btn-primary">{heroCta} <Icon name="arrow-right" size={16} /></a>

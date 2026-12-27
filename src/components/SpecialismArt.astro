@@ -1,0 +1,31 @@
+---
+/** Decorative line drawing for one specialism. The parent sets the width. */
+import { specialismArt, type SpecialismSlug } from '../data/specialism-art';
+
+interface Props {
+  slug: SpecialismSlug;
+}
+
+const { slug } = Astro.props;
+---
+
+<svg
+  class="specialism-art"
+  viewBox="0 0 480 420"
+  fill="none"
+  stroke="#4bbbe9"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={specialismArt[slug]}
+/>
+
+<style>
+  .specialism-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
