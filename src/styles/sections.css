@@ -263,7 +263,7 @@
 
 .cap-tag {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: var(--text-2xs);
   color: var(--color-ink-muted);
   background: var(--color-surface-2);
   padding: 3px 9px;
@@ -515,20 +515,10 @@
   align-items: center;
 }
 
-.split-layout.reverse {
-  grid-template-columns: 1.1fr 1fr;
-}
-
 @media (max-width: 880px) {
-  .split-layout,
-  .split-layout.reverse {
+  .split-layout {
     grid-template-columns: 1fr;
     gap: var(--space-12);
-  }
-
-  /* Keep the text first on small screens, whichever side it sits on at desktop. */
-  .split-layout.reverse .split-visual {
-    order: 2;
   }
 }
 
@@ -563,11 +553,6 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-xl);
   overflow: hidden;
-}
-
-.split-visual.is-cream {
-  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
-  border-color: var(--line);
 }
 
 /* Once the panel is full width (single column), a square shape leaves big empty bands above and
@@ -664,33 +649,9 @@
 }
 
 .feature-tile p {
-  font-size: 0.78125rem;
+  font-size: var(--text-base-sm);
   color: var(--color-on-dark-muted);
   line-height: 1.55;
-}
-
-.feature-tile.is-light {
-  background: var(--color-white);
-  border-color: var(--line);
-}
-
-.feature-tile.is-light:hover {
-  border-color: var(--color-ink);
-  background: var(--color-white);
-}
-
-.feature-tile.is-light .feature-tile-icon {
-  background: var(--color-surface-2);
-  border-color: var(--line);
-  color: var(--color-ink);
-}
-
-.feature-tile.is-light h3 {
-  color: var(--color-ink);
-}
-
-.feature-tile.is-light p {
-  color: var(--color-ink-muted);
 }
 
 /* ---------- Contact and support ---------- */
@@ -866,7 +827,7 @@
 
 .form-label {
   display: block;
-  font-size: 0.78125rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-ink);
   margin-bottom: var(--space-2);
@@ -878,7 +839,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   font-family: var(--font-sans);
-  font-size: var(--text-base-sm);
+  font-size: var(--text-base);
   color: var(--color-ink);
   background: var(--color-surface);
   letter-spacing: var(--tracking-body);

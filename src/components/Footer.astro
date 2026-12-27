@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="/brand/iybrid-logo-white.png" alt="Iybrid" width="48" height="24" loading="lazy" />
+        <img src="/brand/iybrid-logo-white.png" alt="Iybrid" width="60" height="30" loading="lazy" />
         <p>{site.tagline}</p>
       </div>
 
@@ -63,7 +63,7 @@ const year = new Date().getFullYear();
   }
 
   .footer-brand img {
-    height: 24px;
+    height: 30px;
     width: auto;
     margin-bottom: var(--space-6);
   }
@@ -157,8 +157,19 @@ const year = new Date().getFullYear();
       padding-inline: var(--space-4);
     }
 
+    .footer {
+      padding-top: var(--space-16);
+    }
+
+    /* Services and Company stay side by side so the footer isn't one long list. */
     .footer-top {
-      grid-template-columns: 1fr;
+      gap: var(--space-10) var(--space-5);
+      margin-bottom: var(--space-10);
+    }
+
+    .footer-brand,
+    .footer-col:last-child {
+      grid-column: 1 / -1;
     }
   }
 </style>

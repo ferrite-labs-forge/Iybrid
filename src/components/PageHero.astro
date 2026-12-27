@@ -2,6 +2,7 @@
 /**
  * Dark hero used at the top of every interior page (v3 .page-hero):
  * breadcrumb trail, badge, title with a gradient serif accent, intro and optional buttons.
+ * An optional "art" slot holds a decorative drawing beside the text (above the title on phones).
  * Put the title in the "title" slot so it can mix plain text and <span class="gradient-accent">.
  */
 import Icon from './Icon.astro';
@@ -24,7 +25,7 @@ const { badge, intro, crumbs, compact = false } = Astro.props;
 const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
 ---
 
-<section class:list={['page-hero', 'on-dark', { compact }]}>
+<section class:list={['page-hero', 'on-dark', { compact, 'has-art': Astro.slots.has('art') }]}>
   <div class="page-hero-grid" aria-hidden="true"></div>
   <div class="page-hero-inner container">
     <nav aria-label="Breadcrumb">
@@ -39,6 +40,13 @@ const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
         }
       </ol>
     </nav>
+    {
+      Astro.slots.has('art') && (
+        <div class="page-hero-art" aria-hidden="true">
+          <slot name="art" />
+        </div>
+      )
+    }
     <p class="hero-badge">{badge}</p>
     <h1 class="page-title"><slot name="title" /></h1>
     <p class="page-hero-sub">{intro}</p>
@@ -81,6 +89,19 @@ const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
 
   .page-hero-inner {
     position: relative;
+  }
+
+  .page-hero-art {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: min(36%, 460px);
+    transform: translateY(-50%);
+  }
+
+  .has-art .page-title,
+  .has-art .page-hero-sub {
+    max-width: min(60%, 760px);
   }
 
   .breadcrumb {
@@ -143,6 +164,20 @@ const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
     display: flex;
     gap: var(--space-3);
     flex-wrap: wrap;
+  }
+
+  @media (max-width: 880px) {
+    .page-hero-art {
+      position: static;
+      width: min(60%, 260px);
+      margin: 0 0 var(--space-6);
+      transform: none;
+    }
+
+    .has-art .page-title,
+    .has-art .page-hero-sub {
+      max-width: 620px;
+    }
   }
 
   @media (max-width: 600px) {
