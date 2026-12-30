@@ -20,9 +20,9 @@ const b64 = (p) => readFileSync(join(root, p)).toString('base64');
 // slug = page file name without .html. Put the accent word in *asterisks*.
 const pages = [
   { slug: 'default', eyebrow: 'ICT recruitment · Canberra', title: 'People-first ICT *recruitment*.' },
-  { slug: 'index', eyebrow: 'ICT talent partner · Canberra', title: 'Your ICT *talent* partner.' },
-  { slug: 'about', eyebrow: 'About Iybrid', title: 'More than recruitment. It’s *partnership*.' },
-  { slug: 'services', eyebrow: 'Our capabilities', title: 'ICT talent across *six* specialisms.' },
+  { slug: 'index', eyebrow: 'ICT labour hire and recruitment · Canberra', title: 'We match ICT *people* with ICT jobs.' },
+  { slug: 'about', eyebrow: 'About Iybrid', title: 'ICT hiring, by someone from *inside* ICT.' },
+  { slug: 'services', eyebrow: 'Areas we cover', title: 'Six areas of ICT we *recruit* for.' },
   { slug: 'cyber-security', eyebrow: 'Cyber Security', title: 'Protect your organisation with *expert* talent.' },
   { slug: 'cloud-iaas-paas', eyebrow: 'Cloud IaaS & PaaS', title: 'Cloud expertise, *delivered* to you.' },
   { slug: 'cloud-saas', eyebrow: 'Cloud SaaS', title: 'SaaS professionals who *deliver*.' },
@@ -31,7 +31,7 @@ const pages = [
   { slug: 'infrastructure-engineering', eyebrow: 'Infrastructure Engineering', title: 'Built to last. *Engineered* to scale.' },
   { slug: 'employers', eyebrow: 'For employers', title: 'The right ICT people, the *right* way.' },
   { slug: 'candidates', eyebrow: 'For candidates', title: 'Your next ICT role, found *together*.' },
-  { slug: 'contact', eyebrow: 'Contact', title: 'We’d love to get *to* know you.' },
+  { slug: 'contact', eyebrow: 'Contact', title: 'Send us a *message*.' },
   { slug: 'support', eyebrow: 'Support', title: 'We’re here when you *need* us.' },
   { slug: 'privacy', eyebrow: 'Privacy', title: 'Your *privacy*.' },
   { slug: 'candidate-tips', eyebrow: 'Candidate tips', title: 'CV and interview *tips*.' },

@@ -40,16 +40,16 @@ const values: { icon: IconName; title: string; body: string }[] = [
 
 <BaseLayout
   title="About | Iybrid"
-  description="Iybrid is a people-first ICT recruitment and labour hire company in Canberra, founded on more than 17 years of industry experience. Our story, values and how we work."
+  description="Iybrid is an ICT labour hire and recruitment business in Canberra, founded by an ICT professional with more than 17 years in the industry. Our story, values and how we work."
 >
   <PageHero
     badge="About Iybrid"
     crumbs={[{ label: 'About' }]}
-    intro="Iybrid is a people-first ICT recruitment and labour hire company founded on more than 17 years of industry experience. We specialise in connecting businesses with skilled ICT professionals."
+    intro="Iybrid is an ICT labour hire and recruitment business in Canberra. It was founded by an ICT professional with more than 17 years in the industry."
   >
-    <Fragment slot="title">More than recruitment.<br />It's <span class="gradient-accent">partnership</span>.</Fragment>
+    <Fragment slot="title">ICT hiring, by someone<br />from <span class="gradient-accent">inside</span> ICT.</Fragment>
     <Fragment slot="actions">
-      <a href="/contact.html" class="btn btn-primary">Work with us <Icon name="arrow-right" size={16} /></a>
+      <a href="/contact.html" class="btn btn-primary">Contact us <Icon name="arrow-right" size={16} /></a>
       <a href="#values" class="btn btn-ghost">Our values</a>
     </Fragment>
   </PageHero>
@@ -59,7 +59,7 @@ const values: { icon: IconName; title: string; body: string }[] = [
       <div class="section-header reveal">
         <div class="section-header-left">
           <p class="eyebrow">Our story</p>
-          <h2 class="section-title">Driven by values,<br /><span class="serif-accent">defined</span> by excellence.</h2>
+          <h2 class="section-title">People,<br /><span class="serif-accent">not</span> paperwork.</h2>
         </div>
       </div>
       <div class="editorial reveal">
@@ -67,9 +67,9 @@ const values: { icon: IconName; title: string; body: string }[] = [
         <div class="editorial-body">
           <p>
             Iybrid was founded on a simple but powerful belief:{' '}
-            <strong>that recruitment should be about people, not paperwork.</strong> With more than 17 years of ICT
-            industry experience behind us, we set out to build a different kind of staffing company, one where culture,
-            capability and long-term fit always come first.
+            <strong>that recruitment should be about people, not paperwork.</strong> Our founder has spent more
+            than 17 years in the ICT industry, and wanted to build a staffing company where culture, capability and
+            long-term fit come first.
           </p>
           <p>
             Whether you're a business seeking skilled ICT talent or a professional looking for a rewarding next step,
@@ -82,27 +82,6 @@ const values: { icon: IconName; title: string; body: string }[] = [
           </p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-dark on-dark">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-header-left">
-          <p class="eyebrow">By the numbers</p>
-          <h2 class="section-title">Iybrid<br /><span class="serif-accent">by</span> the numbers.</h2>
-        </div>
-      </div>
-      <dl class="stats-grid stats-two reveal-stagger">
-        <div class="stat">
-          <dt class="stat-label">Years of ICT industry experience informing every placement</dt>
-          <dd class="stat-num">17<span class="accent">+</span></dd>
-        </div>
-        <div class="stat">
-          <dt class="stat-label">Specialist technology areas we recruit for</dt>
-          <dd class="stat-num">6</dd>
-        </div>
-      </dl>
     </div>
   </section>
 
@@ -138,7 +117,7 @@ const values: { icon: IconName; title: string; body: string }[] = [
       <div class="section-header reveal">
         <div class="section-header-left">
           <p class="eyebrow">How we work</p>
-          <h2 class="section-title">A different kind of<br /><span class="serif-accent">recruitment</span> partner.</h2>
+          <h2 class="section-title">What it's like<br />to <span class="serif-accent">work</span> with us.</h2>
           <p class="section-intro">
             Our process is built around relationships, not transactions. Here's what that looks like in practice.
           </p>
@@ -173,16 +152,3 @@ const values: { icon: IconName; title: string; body: string }[] = [
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .stats-two {
-    --stat-cols: 2;
-    max-width: 640px;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-  }
-</style>

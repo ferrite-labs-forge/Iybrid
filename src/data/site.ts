@@ -14,27 +14,27 @@ export const site = {
   email: 'hello@iybrid.com.au',
   location: 'Canberra, ACT',
   tagline:
-    'A people-first ICT recruitment and labour hire company built on more than 17 years of industry experience.',
+    'An ICT labour hire and recruitment business in Canberra, founded by an ICT professional with more than 17 years in the industry.',
 };
 
 /**
  * Main navigation. v3 order, with Employers and Candidates added (tasks 7 and 8). Cyber Security was
  * dropped from the menu to make room; it and the other five specialisms are linked from Services.
+ * Support is for people already working with Iybrid, so it's linked from the footer instead.
  * The contact link is rendered separately as the CTA.
  */
 export const mainNav: NavLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'Services', href: '/services.html' },
+  { label: 'Areas we cover', href: '/services.html' },
   { label: 'Employers', href: '/employers.html' },
   { label: 'Candidates', href: '/candidates.html' },
   { label: 'About', href: '/about.html' },
-  { label: 'Support', href: '/support.html' },
 ];
 
-export const contactLink: NavLink = { label: 'Contact', href: '/contact.html' };
+export const contactLink: NavLink = { label: 'Contact us', href: '/contact.html' };
 
 export const footerServices: NavLink[] = [
-  { label: 'All services', href: '/services.html' },
+  { label: 'All areas', href: '/services.html' },
   { label: 'Cyber Security', href: '/cyber-security.html' },
   { label: 'Cloud IaaS/PaaS', href: '/cloud-iaas-paas.html' },
   { label: 'Cloud SaaS', href: '/cloud-saas.html' },

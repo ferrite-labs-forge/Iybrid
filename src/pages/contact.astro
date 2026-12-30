@@ -4,22 +4,23 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import SiteForm from '../components/SiteForm.astro';
 import { site } from '../data/site';
+import { specialisms } from '../data/specialisms';
 
-// Each option has a short key so other pages can link straight to a topic,
-// for example /contact.html?interest=labour-hire.
-const interests: { key: string; label: string }[] = [
-  { key: 'contract', label: 'Hiring: contract staff' },
-  { key: 'labour-hire', label: 'Hiring: labour hire' },
-  { key: 'permanent', label: 'Hiring: permanent placement' },
-  { key: 'cyber-security', label: 'Cyber Security' },
-  { key: 'cloud-iaas-paas', label: 'Cloud IaaS / PaaS' },
-  { key: 'cloud-saas', label: 'Cloud SaaS / Microsoft 365' },
-  { key: 'desktop-modernisation', label: 'Desktop Modernisation' },
-  { key: 'managed-services', label: 'Managed Services' },
-  { key: 'infrastructure-engineering', label: 'Infrastructure Engineering' },
-  { key: 'candidate', label: "I'm a candidate looking for work" },
-  { key: 'general', label: 'General enquiry' },
+// Links can choose the first answer (/contact.html?need=hire) and add what it's about
+// (/contact.html?interest=labour-hire), which is shown above the form and sent with the message.
+const needs: { key: string; label: string }[] = [
+  { key: 'hire', label: 'Hire ICT people' },
+  { key: 'job', label: 'Find ICT work' },
+  { key: 'project', label: 'Have a piece of ICT work done' },
+  { key: 'other', label: 'Something else' },
 ];
+
+const topics: Record<string, string> = {
+  contract: 'Contract staff',
+  'labour-hire': 'Labour hire',
+  permanent: 'Permanent placement',
+  ...Object.fromEntries(specialisms.map((s) => [s.slug, s.name])),
+};
 ---
 
 <BaseLayout
@@ -28,20 +29,62 @@ const interests: { key: string; label: string }[] = [
   showCta={false}
 >
   <PageHero
-    badge="Let's talk"
+    badge="Contact us"
     crumbs={[{ label: 'Contact' }]}
     compact
-    intro="Whether you're a business looking for skilled ICT talent, or a professional seeking a rewarding opportunity, reach out and let's start a conversation."
+    intro="Tell us what you need and we'll reply by email, usually within a business day."
   >
-    <Fragment slot="title">We'd love to get<br /><span class="gradient-accent">to</span> know you.</Fragment>
+    <Fragment slot="title">Send us a <span class="gradient-accent">message</span>.</Fragment>
   </PageHero>
 
   <section class="section section-light contact-section">
     <div class="container">
       <div class="contact-grid reveal">
+        <div class="form-wrap">
+          <h2>Your message</h2>
+          <p>Fill in the boxes below. We only need the ones that aren't marked optional.</p>
+          <SiteForm subject="Website enquiry" submitLabel="Send my message">
+            <p class="form-topic" id="topic-line" hidden>You're asking about: <strong id="topic-name"></strong></p>
+            <input type="hidden" id="topic" name="topic" value="" data-topics={JSON.stringify(topics)} />
+            <div class="form-group">
+              <label class="form-label" for="need">What do you need?</label>
+              <select class="form-input" id="need" name="need" required data-error="Choose what you need">
+                <option value="">Choose one</option>
+                {needs.map((n) => <option data-key={n.key}>{n.label}</option>)}
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="first-name">First name</label>
+                <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required data-error="Enter your first name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="last-name">Last name</label>
+                <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required data-error="Enter your last name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email (we'll reply here)</label>
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required data-error="Enter your email address so we can reply" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone (optional)</label>
+              <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
+            </div>
+            <div class="form-group" id="organisation-group">
+              <label class="form-label" for="organisation">Organisation (optional)</label>
+              <input class="form-input" id="organisation" name="organisation" type="text" autocomplete="organization" placeholder="Acme Pty Ltd" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">How can we help?</label>
+              <textarea class="form-input" id="message" name="message" placeholder="Tell us a little about what you need" required data-error="Tell us briefly how we can help"></textarea>
+            </div>
+          </SiteForm>
+        </div>
+
         <div class="contact-info">
-          <h2>Get in touch</h2>
-          <p>Ready to shake things up? Tell us about your needs and we'll get back to you as soon as we can, usually within a business day.</p>
+          <h2>Other ways to reach us</h2>
+          <p>Prefer not to use the form? Email us, or meet us in person.</p>
 
           <ul class="contact-cards" role="list">
             <li class="contact-card">
@@ -64,51 +107,9 @@ const interests: { key: string; label: string }[] = [
             <h2>Prefer to meet?</h2>
             <p>We're always happy to grab a coffee and have a genuine conversation. No pressure, no sales pitch.</p>
             <a href={`mailto:${site.email}?subject=Let%27s%20grab%20a%20coffee`} class="btn btn-cyan">
-              Suggest a time <Icon name="coffee" size={16} />
+              Email us to arrange a coffee <Icon name="coffee" size={16} />
             </a>
           </div>
-        </div>
-
-        <div class="form-wrap">
-          <h2>Send us a message</h2>
-          <p>Fill in the form and we'll get back to you as soon as we can, usually within a business day.</p>
-          <SiteForm subject="Website enquiry" submitLabel="Send message">
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="first-name">First name</label>
-                <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="last-name">Last name</label>
-                <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="organisation">Organisation</label>
-                <input class="form-input" id="organisation" name="organisation" type="text" autocomplete="organization" placeholder="Acme Pty Ltd" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="phone">Phone</label>
-                <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="email">Email</label>
-              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="interest">Area of interest</label>
-              <select class="form-input" id="interest" name="interest">
-                <option value="">Select a topic</option>
-                {interests.map((i) => <option data-key={i.key}>{i.label}</option>)}
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="message">Message</label>
-              <textarea class="form-input" id="message" name="message" placeholder="Tell us about your needs or the type of opportunity you're looking for" required></textarea>
-            </div>
-          </SiteForm>
         </div>
       </div>
     </div>
@@ -119,14 +120,56 @@ const interests: { key: string; label: string }[] = [
   .contact-section {
     padding-top: var(--space-20);
   }
+
+  .form-topic {
+    margin-bottom: var(--space-5);
+    color: var(--color-ink-muted);
+  }
+
+  /* The form comes first, so on phones it's above the other ways to reach us. */
+  @media (min-width: 881px) {
+    .contact-grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
 </style>
 
 <script>
-  // Pre-select the topic when a page links here with ?interest=<key>.
-  const key = new URLSearchParams(window.location.search).get('interest');
-  const select = document.getElementById('interest') as HTMLSelectElement | null;
-  if (key && select) {
-    const match = Array.from(select.options).find((o) => o.dataset.key === key);
-    if (match) match.selected = true;
-  }
+  const params = new URLSearchParams(window.location.search);
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const need = el<HTMLSelectElement>('need');
+  const topic = el<HTMLInputElement>('topic');
+  const organisation = el<HTMLInputElement>('organisation');
+  const message = el<HTMLTextAreaElement>('message');
+  const topics = new Map<string, string>(Object.entries(JSON.parse(topic.dataset.topics ?? '{}')));
+  const hints = new Map([
+    ['hire', 'The role, when you need someone, and any clearance needed'],
+    ['job', 'The work you do and what you want next'],
+    ['project', 'The work you need done and when you need it'],
+  ]);
+  // Topic names used by links from before the form asked "What do you need?" first.
+  const olderLinks = new Map([
+    ['candidate', 'job'],
+    ['general', 'other'],
+  ]);
+
+  const interest = params.get('interest') ?? '';
+  const topicName = topics.get(interest) ?? '';
+  const wanted = params.get('need') ?? (topicName ? 'hire' : olderLinks.get(interest));
+  const match = Array.from(need.options).find((o) => o.dataset.key && o.dataset.key === wanted);
+  if (match) match.selected = true;
+
+  const update = () => {
+    const key = need.selectedOptions[0]?.dataset.key ?? '';
+    // Job seekers may not have an organisation, so don't ask them for one.
+    el('organisation-group').hidden = key === 'job';
+    organisation.disabled = key === 'job';
+    message.placeholder = hints.get(key) ?? 'Tell us a little about what you need';
+    const showTopic = Boolean(topicName) && (key === 'hire' || key === 'project');
+    el('topic-line').hidden = !showTopic;
+    el('topic-name').textContent = topicName;
+    topic.value = showTopic ? topicName : '';
+  };
+  need.addEventListener('change', update);
+  update();
 </script>

@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
       </div>
 
       <nav class="footer-col" aria-labelledby="footer-services">
-        <h2 id="footer-services">Services</h2>
+        <h2 id="footer-services">Areas we cover</h2>
         <ul>{footerServices.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </nav>
 
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><span>{site.location}</span></li>
-          <li><a href="/contact.html">Book a meeting</a></li>
+          <li><a href="/contact.html">Send us a message</a></li>
         </ul>
       </div>
     </div>

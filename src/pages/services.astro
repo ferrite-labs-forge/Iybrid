@@ -8,18 +8,18 @@ import { specialisms, servicesMarqueeItems } from '../data/specialisms';
 ---
 
 <BaseLayout
-  title="Services | Iybrid"
+  title="Areas we cover | Iybrid"
   description="ICT recruitment and labour hire across cyber security, cloud IaaS/PaaS, cloud SaaS, desktop modernisation, managed services and infrastructure engineering."
 >
   <PageHero
-    badge="Our capabilities"
-    crumbs={[{ label: 'Services' }]}
-    intro="From cyber security to cloud infrastructure, we connect Australian businesses with the skilled professionals they need to deliver on their most critical technology objectives."
+    badge="Areas we cover"
+    crumbs={[{ label: 'Areas we cover' }]}
+    intro="We find the people who do the work. Choose an area to see the job types we recruit for."
   >
-    <Fragment slot="title">ICT talent across<br /><span class="gradient-accent">six</span> specialisms.</Fragment>
+    <Fragment slot="title">Six areas of ICT<br />we <span class="gradient-accent">recruit</span> for.</Fragment>
     <Fragment slot="actions">
-      <a href="/contact.html" class="btn btn-primary">Discuss your requirements <Icon name="arrow-right" size={16} /></a>
-      <a href="#specialisms" class="btn btn-ghost">Browse services</a>
+      <a href="/contact.html?need=hire" class="btn btn-primary">Tell us who you need <Icon name="arrow-right" size={16} /></a>
+      <a href="#specialisms" class="btn btn-ghost">See the six areas</a>
     </Fragment>
   </PageHero>
 
@@ -47,10 +47,28 @@ import { specialisms, servicesMarqueeItems } from '../data/specialisms';
         ))
       }
     </ul>
+    <p class="project-line container reveal">
+      Need a piece of ICT work done, rather than a person? Labour hire and recruitment are our main focus, but we can
+      take on ICT work ourselves too. <a href="/contact.html?need=project">Tell us about the work</a>.
+    </p>
   </section>
 </BaseLayout>
 
 <style>
+  .project-line {
+    max-width: 44rem;
+    margin-top: var(--space-12);
+    text-align: center;
+    color: var(--color-ink-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .project-line a {
+    color: var(--color-cyan-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .spec-grid {
     list-style: none;
     display: grid;
