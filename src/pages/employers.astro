@@ -67,6 +67,7 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
 <BaseLayout
   title="For employers | Iybrid"
   description="ICT contract, labour hire and permanent recruitment for Australian organisations. How Iybrid works with employers, from the first brief to ongoing support."
+  showCta={false}
 >
   <PageHero
     badge="For employers"
@@ -75,7 +76,7 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
   >
     <Fragment slot="title">The right ICT people,<br />the <span class="gradient-accent">right</span> way.</Fragment>
     <Fragment slot="actions">
-      <a href="#get-in-touch" class="btn btn-primary">Discuss a role <Icon name="arrow-right" size={16} /></a>
+      <a href="/contact.html?need=hire" class="btn btn-primary">Tell us about a role <Icon name="arrow-right" size={16} /></a>
       <a href="#process" class="btn btn-ghost">How it works</a>
     </Fragment>
   </PageHero>
@@ -140,6 +141,10 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
         Hiring for a government agency? Read our{' '}
         <a href="/government-hiring.html">plain guide to panels, APS levels and clearances</a>.
       </p>
+      <p class="gov-guide-line project-line reveal">
+        Need a piece of ICT work done, rather than a person? Labour hire and recruitment are our main focus, but we can
+        take on ICT work ourselves too. <a href="/contact.html?need=project">Tell us about the work</a>.
+      </p>
     </div>
   </section>
 
@@ -178,8 +183,8 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
         </p>
       </div>
       <div class="contact-actions reveal">
-        <a href={employerMailto} class="btn btn-dark"><Icon name="mail" size={16} /> Email {site.email}</a>
-        <a href="/contact.html" class="btn btn-outline">Use the contact form <Icon name="arrow-right" size={16} /></a>
+        <a href="/contact.html?need=hire" class="btn btn-dark">Tell us about a role <Icon name="arrow-right" size={16} /></a>
+        <a href={employerMailto} class="btn btn-outline"><Icon name="mail" size={16} /> Email {site.email}</a>
       </div>
     </div>
   </section>
@@ -197,6 +202,11 @@ const employerMailto = `mailto:${site.email}?subject=${encodeURIComponent('Emplo
     color: var(--color-cyan-bright);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .project-line {
+    max-width: 44rem;
+    margin: var(--space-4) auto 0;
   }
 
   .engage-card {

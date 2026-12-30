@@ -108,16 +108,16 @@ const requestTypes = [
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="first-name">First name</label>
-                <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required />
+                <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required data-error="Enter your first name" />
               </div>
               <div class="form-group">
                 <label class="form-label" for="last-name">Last name</label>
-                <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required />
+                <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required data-error="Enter your last name" />
               </div>
             </div>
             <div class="form-group">
               <label class="form-label" for="email">Email</label>
-              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required />
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required data-error="Enter your email address so we can reply" />
             </div>
             <div class="form-group">
               <label class="form-label" for="request-type">Request type</label>
@@ -128,7 +128,7 @@ const requestTypes = [
             </div>
             <div class="form-group">
               <label class="form-label" for="details">Details</label>
-              <textarea class="form-input" id="details" name="details" placeholder="Please describe your request" required></textarea>
+              <textarea class="form-input" id="details" name="details" placeholder="Please describe your request" required data-error="Tell us briefly how we can help"></textarea>
             </div>
           </SiteForm>
         </div>

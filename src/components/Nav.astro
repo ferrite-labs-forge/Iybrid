@@ -30,7 +30,7 @@ const isActive = (href: string) => normalise(href) === normalise(currentPath);
       }
       <li>
         <a href={contactLink.href} class="nav-cta" aria-current={isActive(contactLink.href) ? 'page' : undefined}>
-          Let's talk <Icon name="arrow-up-right" size={15} />
+          {contactLink.label} <Icon name="arrow-up-right" size={15} />
         </a>
       </li>
     </ul>

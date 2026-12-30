@@ -78,11 +78,11 @@ const clearanceOptions = [
   <PageHero
     badge="For candidates"
     crumbs={[{ label: 'Candidates' }]}
-    intro="Whether you're after your next contract or a permanent role, we take the time to understand what you're looking for and put you forward only for roles that fit."
+    intro="Whether you're after your next contract or a permanent role, we take the time to understand what you're looking for and put you forward only for roles that fit. We don't list roles on this site yet, so tell us what you're after and we'll email you to arrange a talk."
   >
     <Fragment slot="title">Your next ICT role,<br />found <span class="gradient-accent">together</span>.</Fragment>
     <Fragment slot="actions">
-      <a href="#get-in-touch" class="btn btn-primary">Register your interest <Icon name="arrow-right" size={16} /></a>
+      <a href="#get-in-touch" class="btn btn-primary">Go to the register form <Icon name="arrow-right" size={16} /></a>
       <a href="#clearances" class="btn btn-ghost">Security clearances</a>
     </Fragment>
   </PageHero>
@@ -159,6 +159,75 @@ const clearanceOptions = [
     </div>
   </section>
 
+  <section class="section section-light" id="get-in-touch">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <p class="eyebrow">Register your interest</p>
+        <h2 class="section-title">Tell us what<br />you want <span class="serif-accent">next</span>.</h2>
+        <p class="section-intro">
+          Tell us a little about yourself and the kind of role you're after. No need to attach a CV: if a role looks
+          like a good fit, we'll ask for it after we've talked. Getting your CV ready? See our{' '}
+          <a href="/candidate-tips.html" class="text-link">CV and interview tips</a>.
+        </p>
+      </div>
+      <div class="form-wrap register-form reveal">
+        <h2>About you</h2>
+        <p>We'll reply by email to arrange a time to talk.</p>
+        <SiteForm subject="Candidate registration" submitLabel="Register interest">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="first-name">First name</label>
+              <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required data-error="Enter your first name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="last-name">Last name</label>
+              <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required data-error="Enter your last name" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required data-error="Enter your email address so we can reply" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone (optional)</label>
+              <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="specialism">Main area</label>
+              <select class="form-input" id="specialism" name="specialism">
+                <option value="">Select an area</option>
+                {specialisms.map((sp) => <option>{sp.name}</option>)}
+                <option>Other ICT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="work-type">Type of work</label>
+              <select class="form-input" id="work-type" name="work-type">
+                <option value="">Select a type</option>
+                {workTypes.map((w) => <option>{w}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="clearance">Security clearance (optional)</label>
+            <select class="form-input" id="clearance" name="clearance" aria-describedby="clearance-hint">
+              <option value="">Select one</option>
+              {clearanceOptions.map((c) => <option>{c}</option>)}
+            </select>
+            <p class="form-hint" id="clearance-hint">Just the level. Please don't send clearance paperwork.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">About you and what you're looking for</label>
+            <textarea class="form-input" id="message" name="message" placeholder="Your current role, key skills, and the kind of work or team you'd like next" required data-error="Tell us a little about you and the work you're after"></textarea>
+          </div>
+        </SiteForm>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-dark on-dark" id="clearances">
     <div class="container">
       <div class="split-layout reveal">
@@ -170,6 +239,7 @@ const clearanceOptions = [
             is a general overview. It isn't official advice, and the rules can change.
           </p>
           <ul class="clearance-notes">
+            <li><strong>You don't need a clearance to register with us.</strong> This only matters if a role asks for one.</li>
             <li>
               <strong>You can't apply for a clearance yourself.</strong> A clearance has to be sponsored by an
               organisation that needs you to hold one for a role.
@@ -210,75 +280,6 @@ const clearanceOptions = [
           </dl>
           <p class="clearance-source">Source: AGSVA security clearance definitions.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-light" id="get-in-touch">
-    <div class="container">
-      <div class="section-header-center reveal">
-        <p class="eyebrow">Register your interest</p>
-        <h2 class="section-title">Let's talk about<br />what's <span class="serif-accent">next</span>.</h2>
-        <p class="section-intro">
-          Tell us a little about yourself and the kind of role you're after. No need to attach a CV: if a role looks
-          like a good fit, we'll ask for it after we've talked. Getting your CV ready? See our{' '}
-          <a href="/candidate-tips.html" class="text-link">CV and interview tips</a>.
-        </p>
-      </div>
-      <div class="form-wrap register-form reveal">
-        <h2>About you</h2>
-        <p>We'll reply by email to arrange a time to talk.</p>
-        <SiteForm subject="Candidate registration" submitLabel="Register interest">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="first-name">First name</label>
-              <input class="form-input" id="first-name" name="first-name" type="text" autocomplete="given-name" placeholder="Jane" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="last-name">Last name</label>
-              <input class="form-input" id="last-name" name="last-name" type="text" autocomplete="family-name" placeholder="Smith" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="email">Email</label>
-              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com.au" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="phone">Phone (optional)</label>
-              <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="specialism">Main area</label>
-              <select class="form-input" id="specialism" name="specialism">
-                <option value="">Select an area</option>
-                {specialisms.map((sp) => <option>{sp.name}</option>)}
-                <option>Other ICT</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="work-type">Type of work</label>
-              <select class="form-input" id="work-type" name="work-type">
-                <option value="">Select a type</option>
-                {workTypes.map((w) => <option>{w}</option>)}
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="clearance">Security clearance (optional)</label>
-            <select class="form-input" id="clearance" name="clearance" aria-describedby="clearance-hint">
-              <option value="">Select one</option>
-              {clearanceOptions.map((c) => <option>{c}</option>)}
-            </select>
-            <p class="form-hint" id="clearance-hint">Just the level. Please don't send clearance paperwork.</p>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="message">About you and what you're looking for</label>
-            <textarea class="form-input" id="message" name="message" placeholder="Your current role, key skills, and the kind of work or team you'd like next" required></textarea>
-          </div>
-        </SiteForm>
       </div>
     </div>
   </section>

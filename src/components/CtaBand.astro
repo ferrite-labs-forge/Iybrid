@@ -4,15 +4,15 @@ import Icon from './Icon.astro';
 
 const ways = [
   {
-    title: 'I need ICT people',
+    title: 'Hire ICT people',
     text: "Tell us about the role and we'll talk through the options.",
-    action: 'Discuss a role',
-    href: '/contact.html',
+    action: 'Tell us about a role',
+    href: '/contact.html?need=hire',
   },
   {
-    title: "I'm after my next role",
+    title: 'Look for ICT work',
     text: 'Tell us a little about yourself. No CV needed to start.',
-    action: 'Register your interest',
+    action: 'Go to the register form',
     href: '/candidates.html#get-in-touch',
   },
 ];
@@ -20,7 +20,7 @@ const ways = [
 
 <section class="cta-band" aria-labelledby="cta-band-title">
   <div class="cta-band-inner container reveal">
-    <h2 id="cta-band-title">Ready to shake things up?</h2>
+    <h2 id="cta-band-title">What do you need?</h2>
     <ul class="cta-ways" role="list">
       {
         ways.map((w) => (

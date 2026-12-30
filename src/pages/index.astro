@@ -31,23 +31,23 @@ const business = {
 
 <BaseLayout
   title="Iybrid | ICT recruitment and labour hire, Canberra"
-  description="Iybrid is a people-first ICT recruitment and labour hire business in Canberra, built on more than 17 years of industry experience."
+  description="Iybrid is a Canberra labour hire and recruitment business that only does ICT. Contract, labour hire and permanent staff for government and business."
   jsonLd={business}
 >
   <section class="hero on-dark">
     <div class="hero-inner container">
-      <h1>Your ICT <span class="gradient-accent">talent</span> partner.</h1>
+      <h1>We match ICT <span class="gradient-accent">people</span> with ICT jobs.</h1>
       <p class="hero-sub">
-        Iybrid connects Australian businesses with skilled ICT professionals. Built on more than 17 years of industry
-        experience and guided by people-first values.
+        Iybrid is a Canberra labour hire and recruitment business that only does ICT. We help government and business
+        find staff, and ICT people find their next role.
       </p>
       <div class="hero-scene"><CanberraScene /></div>
       <ul class="doors" role="list">
         <li>
           <a class="door glass" href="/employers.html">
             <span class="door-text">
-              <strong>I need ICT people</strong>
-              Contract, labour hire and permanent
+              <strong>Hire ICT people</strong>
+              Labour hire, contract and permanent
             </span>
             <Icon name="arrow-right" size={24} />
           </a>
@@ -55,8 +55,8 @@ const business = {
         <li>
           <a class="door glass" href="/candidates.html">
             <span class="door-text">
-              <strong>I'm after my next role</strong>
-              Contract and permanent ICT work
+              <strong>Look for ICT work</strong>
+              See how we work, then register
             </span>
             <Icon name="arrow-right" size={24} />
           </a>
@@ -65,7 +65,7 @@ const business = {
       <ul class="hero-facts" role="list">
         <li>Australian owned and operated</li>
         <li>Canberra based</li>
-        <li>ICT only</li>
+        <li>Founder with 17+ years in ICT</li>
       </ul>
     </div>
   </section>
@@ -73,10 +73,9 @@ const business = {
   <section class="section section-light">
     <div class="container spec-layout">
       <div class="reveal">
-        <h2 class="section-title">Skilled ICT talent, <span class="serif-accent">when</span> you need it.</h2>
+        <h2 class="section-title">Six areas of ICT we <span class="serif-accent">recruit</span> for.</h2>
         <p class="section-intro">
-          We connect you with experienced professionals across every layer of your technology environment, from frontline
-          security analysts to senior infrastructure engineers.
+          Choose an area to see the types of ICT people we look for.
         </p>
       </div>
       <ul class="spec-list reveal-stagger" role="list">
@@ -100,30 +99,27 @@ const business = {
 
   <section class="section section-dark on-dark" aria-labelledby="why-title">
     <div class="container">
-      <h2 class="pull reveal" id="why-title">We don't fill roles.<br />We build partnerships that endure.</h2>
+      <h2 class="pull reveal" id="why-title">What you can hold us to.</h2>
       <ol class="principles reveal-stagger" role="list">
         <li class="principle">
-          <p class="principle-num">01 / Trust</p>
-          <h3>Transparent always</h3>
+          <p class="principle-num">01 / Contact</p>
+          <h3>One point of contact</h3>
           <p>
-            Honest communication at every stage. Clear expectations, no surprises, and the kind of accountability that
-            builds real partnerships.
+            You deal with one person from the first conversation onwards.
           </p>
         </li>
         <li class="principle">
-          <p class="principle-num">02 / Quality</p>
-          <h3>Precision over volume</h3>
+          <p class="principle-num">02 / People</p>
+          <h3>We talk to everyone first</h3>
           <p>
-            We talk with every professional before we put them forward. We'd rather present one right person than
-            five wrong ones.
+            We talk with every candidate before you meet them. We'd rather present one right person than five wrong ones.
           </p>
         </li>
         <li class="principle">
-          <p class="principle-num">03 / Endurance</p>
-          <h3>Built for the long term</h3>
+          <p class="principle-num">03 / Privacy</p>
+          <h3>No CV sent without a yes</h3>
           <p>
-            We're not chasing a quick commission. Our relationships outlast individual engagements, because trust
-            compounds over time.
+            We never send a candidate's CV to an employer unless they've said yes to that role.
           </p>
         </li>
       </ol>
@@ -167,7 +163,7 @@ const business = {
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: var(--tracking-display);
-    max-width: 11ch;
+    max-width: 13ch;
   }
 
   .hero-sub {
@@ -334,6 +330,10 @@ const business = {
       display: block;
     }
 
+    h1 {
+      font-size: min(10vw, 3.5rem);
+    }
+
     .hero-sub {
       margin-top: var(--space-4);
       font-size: var(--text-lg);
@@ -378,7 +378,7 @@ const business = {
     }
 
     .spec-summary {
-      display: none;
+      font-size: var(--text-base-sm);
     }
   }
 </style>

@@ -64,12 +64,12 @@ const contactHref = `/contact.html?interest=${slug}`;
 ---
 
 <BaseLayout title={title} description={description}>
-  <PageHero badge={name} crumbs={[{ label: 'Services', href: '/services.html' }, { label: name }]} intro={intro}>
+  <PageHero badge={name} crumbs={[{ label: 'Areas we cover', href: '/services.html' }, { label: name }]} intro={intro}>
     <SpecialismArt slot="art" slug={slug} />
     <Fragment slot="title"><slot name="title" /></Fragment>
     <Fragment slot="actions">
       <a href={contactHref} class="btn btn-primary">{heroCta} <Icon name="arrow-right" size={16} /></a>
-      <a href="/services.html" class="btn btn-ghost back-link"><Icon name="arrow-left" size={16} /> All services</a>
+      <a href="/services.html" class="btn btn-ghost back-link"><Icon name="arrow-left" size={16} /> All areas</a>
     </Fragment>
   </PageHero>
 
